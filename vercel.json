@@ -1,0 +1,3 @@
+{
+  "rewrites": [{ "source": "/((?!quem-sou-eu-classico/).*)", "destination": "/index.html" }]
+}

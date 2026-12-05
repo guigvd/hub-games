@@ -1,0 +1,990 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2D4BFF">
+<title>Quem Sou Eu Online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Figtree:wght@400..800&display=swap">
+<style>
+/* Layout: one calm column; the yellow word card is the only loud object on every screen. */
+:root{
+  color-scheme:light;
+  --bg:#EEF0F7; --surface:#FFFFFF; --ink:#141A33; --muted:#5B6382; --line:#D6DAEA;
+  --card:#FFD23F; --card-ink:#1B1600;
+  --accent:#2D4BFF; --accent-ink:#FFFFFF;
+  --hit:#12805C; --hit-ink:#FFFFFF; --miss:#A24A08; --miss-bg:#FCE9D4; --warn:#D1242F;
+  --font-display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --font-body:"Figtree",ui-sans-serif,system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1226; --surface:#171C38; --ink:#EEF1FF; --muted:#9AA3C7; --line:#2A3158;
+    --accent:#7C93FF; --accent-ink:#0B1030;
+    --hit:#4ADE9F; --hit-ink:#06241A; --miss:#FDBA6B; --miss-bg:#43290F; --warn:#FF7B84;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1226; --surface:#171C38; --ink:#EEF1FF; --muted:#9AA3C7; --line:#2A3158;
+  --accent:#7C93FF; --accent-ink:#0B1030;
+  --hit:#4ADE9F; --hit-ink:#06241A; --miss:#FDBA6B; --miss-bg:#43290F; --warn:#FF7B84;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 var(--font-body)}
+.wrap{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:16px;padding-block:20px 48px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:var(--font-display);text-wrap:balance;letter-spacing:-.02em;line-height:1.05}
+h1{font-size:clamp(2.5rem,10vw,3.8rem);font-weight:800}
+h2{font-size:1.4rem;font-weight:800}
+h3{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700}
+.lead{color:var(--muted);font-size:1.05rem;max-width:44ch}
+.muted{color:var(--muted)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.center{text-align:center;align-items:center}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-weight:700;font-size:.85rem}
+.pill b{font-family:var(--font-display);letter-spacing:.18em;font-size:1rem}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.grid2{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}
+.note{background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;color:var(--muted);font-size:.92rem}
+.err{color:var(--warn);font-weight:600;font-size:.95rem}
+.banner{padding:10px 14px;border-radius:12px;background:var(--miss-bg);color:var(--miss);font-weight:700;font-size:.92rem}
+.banner.bad{background:var(--warn);color:var(--surface)}
+
+label{font-weight:700;font-size:.9rem}
+input[type=text],textarea{width:100%;font:600 1rem var(--font-body);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
+textarea{resize:vertical;font-weight:500;line-height:1.5}
+input::placeholder,textarea::placeholder{color:var(--muted);font-weight:500}
+.code-in{text-transform:uppercase;letter-spacing:.3em;text-align:center;font-family:var(--font-display);font-weight:800;font-size:1.2rem}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+.btn{appearance:none;border:0;border-radius:14px;padding:12px 18px;min-height:48px;font:700 1rem var(--font-body);background:var(--accent);color:var(--accent-ink);cursor:pointer;transition:transform .08s}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.sm{min-height:38px;padding:6px 14px;font-size:.88rem;border-radius:10px}
+.btn.hit{background:var(--hit);color:var(--hit-ink)}
+.btn.pass{background:var(--miss-bg);color:var(--miss)}
+.btn.xl{min-height:76px;font-size:1.3rem;font-family:var(--font-display);font-weight:800;border-radius:18px}
+.btn.link{background:none;color:var(--accent);padding:6px 0;min-height:40px;justify-content:flex-start;text-align:left}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.join{display:grid;grid-template-columns:1fr auto;gap:8px}
+
+.deck{position:relative;width:210px;height:124px;margin:6px 10px 10px 0}
+.deck .c1,.deck .c2{position:absolute;inset:0;border-radius:18px}
+.deck .c2{background:var(--accent);transform:rotate(6deg) translate(14px,5px)}
+.deck .c1{background:var(--card);color:var(--card-ink);transform:rotate(-4deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.deck small{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.7rem}
+.deck b{font-family:var(--font-display);font-size:2.8rem;line-height:1;letter-spacing:.04em}
+.hero{display:flex;flex-direction:column;gap:14px;padding-top:6px}
+
+details.how{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+details.how summary{cursor:pointer;font-weight:700}
+details.how ol{margin:10px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px;color:var(--muted)}
+
+.codebox{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between}
+.codebox .lbl{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700;display:block}
+.codebox b{font-family:var(--font-display);font-size:2.6rem;letter-spacing:.22em;line-height:1}
+
+.plist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.plist li{display:flex;align-items:center;gap:12px;min-width:0}
+.plist .nm{flex:1;min-width:0;font-weight:700;overflow-wrap:anywhere}
+.plist li.off{opacity:.5}
+.av{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:var(--font-display);font-weight:800;font-size:1.05rem}
+.tag{font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.sc{font-family:var(--font-display);font-weight:800;font-size:1.3rem;font-variant-numeric:tabular-nums}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{appearance:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 .92rem var(--font-body)}
+.chip small{color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.chip.on small{color:inherit;opacity:.8}
+.chip.x{padding:6px 10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg .chip{min-width:56px;justify-content:center}
+.switch{display:flex;align-items:center;gap:12px;font-weight:600;cursor:pointer}
+.switch input{width:22px;height:22px;accent-color:var(--accent)}
+
+.timer{position:relative;width:72px;height:72px;flex:none}
+.timer svg{width:100%;height:100%}
+.timer .track{fill:none;stroke:var(--line);stroke-width:8}
+.timer .prog{fill:none;stroke:var(--accent);stroke-width:8;stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.timer.low .prog{stroke:var(--warn)}
+.timer span{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:1.5rem;font-variant-numeric:tabular-nums}
+.timer.low span{color:var(--warn)}
+.status{display:flex;align-items:center;gap:14px}
+.status .who{flex:1;min-width:0}
+.status .who b{font-family:var(--font-display);font-size:1.25rem;letter-spacing:-.01em;overflow-wrap:anywhere}
+
+.card{background:var(--card);color:var(--card-ink);border-radius:26px;padding:22px 18px 26px;min-height:min(44vh,330px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.22);transform:rotate(-1deg);animation:pop .16s ease-out}
+.card .cat{font-size:.74rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;background:rgba(27,22,0,.13);padding:5px 12px;border-radius:999px}
+.card .word{font-family:var(--font-display);font-weight:800;line-height:1.02;letter-spacing:-.03em;overflow-wrap:anywhere;text-wrap:balance;max-width:100%}
+.word.s1{font-size:clamp(3rem,15vw,5.4rem)}
+.word.s2{font-size:clamp(2.4rem,11vw,4rem)}
+.word.s3{font-size:clamp(1.9rem,8.5vw,3rem)}
+.word.s4{font-size:clamp(1.5rem,6.5vw,2.3rem)}
+.card.q .word{font-size:clamp(4.5rem,24vw,8rem);opacity:.9}
+.card.flash-hit{animation:fhit .6s ease-out}
+.card.flash-miss{animation:fmiss .6s ease-out}
+.card .hint{font-size:.95rem;font-weight:600;opacity:.75;max-width:30ch}
+@keyframes pop{from{transform:rotate(-1deg) scale(.95)}to{transform:rotate(-1deg) scale(1)}}
+@keyframes fhit{from{outline:8px solid var(--hit);outline-offset:3px}to{outline:8px solid transparent;outline-offset:3px}}
+@keyframes fmiss{from{outline:8px solid var(--miss);outline-offset:3px}to{outline:8px solid transparent;outline-offset:3px}}
+.acts{display:grid;grid-template-columns:1.4fr 1fr;gap:10px}
+.acts.one{grid-template-columns:1fr}
+.score-strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.score-strip .s{flex:none;display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;background:var(--surface);border:1.5px solid var(--line);font-weight:700;font-size:.9rem}
+.score-strip .s.g{border-color:var(--accent)}
+.score-strip .s .av{width:26px;height:26px;font-size:.8rem}
+.score-strip .s i{font-style:normal;font-family:var(--font-display);font-variant-numeric:tabular-nums}
+.big{font-family:var(--font-display);font-weight:800;font-size:clamp(6rem,38vw,11rem);line-height:1;text-align:center;font-variant-numeric:tabular-nums}
+.hist{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.hist li{padding:6px 12px;border-radius:999px;font-weight:700;font-size:.92rem}
+.hist li.y{background:var(--hit);color:var(--hit-ink)}
+.hist li.n{background:var(--miss-bg);color:var(--miss);text-decoration:line-through;text-decoration-thickness:1.5px}
+.rank{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.rank li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:var(--bg)}
+.rank li.win{background:var(--card);color:var(--card-ink)}
+.rank .pos{font-family:var(--font-display);font-weight:800;font-size:1.4rem;width:1.6rem;text-align:center}
+.rank .nm{flex:1;min-width:0;font-weight:700;overflow-wrap:anywhere}
+.trow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;font-size:.92rem;max-width:min(92vw,420px);text-align:center;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+#toast.on{opacity:1}
+@media (prefers-reduced-motion: reduce){
+  .card,.card.flash-hit,.card.flash-miss{animation:none}
+  .timer .prog,.btn{transition:none}
+}
+
+.banner.ok{background:var(--hit);color:var(--hit-ink)}
+body{margin:0;min-height:100vh}
+:root{--table:#9A6B47;--table-ink:#FFF6EA}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--table:#6B4630}}
+:root[data-theme="dark"]{--table:#6B4630}
+.mini{flex:none;width:38px;height:38px;border-radius:50%;background:var(--bg);border:1.5px solid var(--line);overflow:hidden;display:block}
+.mini svg,.avbtn svg,.face svg{width:100%;height:100%;display:block}
+.avpick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.avbtn{appearance:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 2px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 .72rem var(--font-body);min-width:0}
+.avbtn svg{width:44px;height:44px}
+.avbtn.on{border-color:var(--accent);background:var(--surface)}
+.avbtn:disabled{opacity:.35;cursor:not-allowed}
+.hostrow{justify-content:center}
+.room{display:flex;flex-direction:column;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:10px 6px}
+.seats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;align-items:start}
+.seat{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;text-align:center}
+.seat.off{opacity:.4}
+.seat .info{display:flex;flex-direction:column;line-height:1.15;max-width:100%}
+.seat .info b{font-size:.74rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.seat .info small{font-size:.68rem;color:var(--muted);font-weight:600}
+.avw{position:relative;width:52px;height:52px}
+.face{width:100%;height:100%;border-radius:50%;background:var(--bg);border:2px solid var(--line);overflow:hidden}
+.seat.turn .face{border-color:var(--accent);animation:ring 1.2s ease-in-out infinite}
+@keyframes ring{0%,100%{box-shadow:0 0 0 0 var(--accent)}50%{box-shadow:0 0 0 5px transparent}}
+.medal{position:absolute;right:-6px;bottom:-4px;background:var(--card);color:var(--card-ink);font:800 .68rem var(--font-display);padding:1px 6px;border-radius:999px;border:1.5px solid var(--card-ink)}
+.wcard{background:var(--card);color:var(--card-ink);border-radius:8px;width:100%;min-height:34px;padding:3px 3px;display:grid;place-items:center;text-align:center;font-family:var(--font-display);font-weight:800;line-height:1.05;overflow-wrap:anywhere;box-shadow:0 2px 0 rgba(0,0,0,.2);min-width:0}
+.wcard.w1{font-size:.95rem}.wcard.w2{font-size:.78rem}.wcard.w3{font-size:.66rem}.wcard.w4{font-size:.58rem}
+.wcard.q{font-size:1.4rem;opacity:.9}
+.wcard.done{opacity:.6}
+.wcard.wait{background:var(--bg);color:var(--muted);box-shadow:none;border:1px dashed var(--line);font:600 .58rem var(--font-body)}
+.table{background:var(--table);color:var(--table-ink);border-radius:999px;margin:8px 4px;padding:10px 16px;display:flex;flex-direction:column;align-items:center;gap:0;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18);text-align:center}
+.table small{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;opacity:.8;font-weight:700}
+.table b{font-family:var(--font-display);font-size:1.05rem;line-height:1.1}
+.table span{font-size:.72rem;opacity:.85}
+.rank{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.rank .pos{width:26px;text-align:center;font:800 1.1rem var(--font-display)}
+.rank .nm{flex:1;min-width:0;font-weight:700;overflow-wrap:anywhere}
+.banner{padding:10px 14px;border-radius:12px;font-weight:600}
+.banner.ok{background:var(--hit);color:var(--hit-ink)}
+@media (max-width:360px){.avw{width:44px;height:44px}}
+</style>
+</head>
+<body>
+<div id="app" class="wrap"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:16px">Ative o JavaScript para jogar.</p></noscript>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+(function(){
+"use strict";
+
+/* ---------- Supabase (chave pública: pode ficar no código) ---------- */
+var SB_URL="https://nlriwldrxmsnbbzicpqy.supabase.co";
+var SB_KEY="sb_publishable_20JPFitCyk8ZDuXJ6vtODQ_FutAnIBY";
+var sb=null;
+try{
+  if(window.supabase&&window.supabase.createClient){
+    sb=window.supabase.createClient(SB_URL,SB_KEY,{realtime:{params:{eventsPerSecond:20}},auth:{persistSession:false,autoRefreshToken:false}});
+  }
+}catch(e){sb=null;}
+
+/* ---------- Palavras ---------- */
+var BUILTIN=[
+{id:"famosos-br",e:[0,1,2,3,4,5,6,7,10,14,15,16,18,19,20,21,24,26,29,32,33,38,39,40,42,47,81,82,83,86,90,100,102,110,111,112],h:[30,34,36,37,43,44,45,49,52,53,54,55,56,57,59,60,63,64,65,69,72,73,74,75,77,80,84,85,87,91,92,93,94,95,96,98,99,101,103,104,105,107,108,109,113,114,115,116,117,118,119],name:"Famosos do Brasil",w:"Anitta|Neymar|Pelé|Ivete Sangalo|Xuxa|Silvio Santos|Gisele Bündchen|Ayrton Senna|Fernanda Montenegro|Wagner Moura|Rodrigo Hilbert|Juliette|Whindersson Nunes|Tatá Werneck|Luciano Huck|Ana Maria Braga|Marta|Rebeca Andrade|Caetano Veloso|Gilberto Gil|Roberto Carlos|Rita Lee|Chico Buarque|Tom Jobim|Machado de Assis|Oscar Niemeyer|Santos Dumont|Guga Kuerten|Cafu|Ronaldo Fenômeno|Daniela Mercury|Bruna Marquezine|Sabrina Sato|Hebe Camargo|Lázaro Ramos|Paulo Gustavo|Fábio Porchat|Carlos Drummond de Andrade|Zico|Romário|Garrincha|Kaká|Ronaldinho Gaúcho|Rivaldo|Bebeto|Taffarel|Dani Alves|Vinícius Júnior|Gabriel Medina|Ítalo Ferreira|Daiane dos Santos|Cesar Cielo|Gustavo Borges|Oscar Schmidt|Hortência|Maurren Maggi|Thiago Braz|Isaquias Queiroz|Fernanda Torres|Taís Araújo|Camila Pitanga|Glória Pires|Tony Ramos|Lima Duarte|Antônio Fagundes|Marcos Palmeira|Selton Mello|Rodrigo Santoro|Alice Braga|Sônia Braga|Zeca Pagodinho|Alcione|Maria Rita|Marisa Monte|Pitty|Maiara e Maraisa|Luísa Sonza|Gaby Amarantos|Claudia Leitte|Joelma|Simone e Simaria|Tiririca|Faustão|Gugu Liberato|Raul Gil|Eliana|Angélica|Maisa|Larissa Manoela|Virginia Fonseca|Felipe Neto|Carlinhos Maia|Casimiro|Gil do Vigor|Clarice Lispector|Jorge Amado|Monteiro Lobato|Paulo Coelho|Ziraldo|Maurício de Sousa|Dom Pedro II|Princesa Isabel|Tiradentes|Zumbi dos Palmares|Getúlio Vargas|Juscelino Kubitschek|Carmen Miranda|Dercy Gonçalves|Mazzaropi|Grande Otelo|Renato Aragão|Os Trapalhões|Didi Mocó|Fábio Jr.|Eduardo Costa|Lucas Lucco|Wesley Safadão|Mc Kevinho|Zé Neto e Cristiano|Bruno e Marrone"},
+{id:"famosos-mundo",e:[0,1,2,3,4,5,6,7,8,12,13,14,15,16,24,26,27,28,30,32,34,35,36,37,38,40,42,43,44,45,54,64,66,67,82,86,90,91,92,93,95,98,99,101,102,103,106,107,108,119,120],h:[57,58,59,60,61,62,65,68,69,74,76,78,79,89,109,110,111,115,118,121,122],name:"Famosos do mundo",w:"Taylor Swift|Beyoncé|Cristiano Ronaldo|Lionel Messi|Albert Einstein|Elon Musk|Leonardo DiCaprio|Michael Jackson|Madonna|Shakira|Bruno Mars|Rihanna|Lady Gaga|Brad Pitt|Angelina Jolie|Tom Cruise|Will Smith|Harry Styles|Ed Sheeran|Adele|Billie Eilish|Zendaya|Tom Holland|Keanu Reeves|Dwayne Johnson|Oprah Winfrey|Mark Zuckerberg|Bill Gates|Steve Jobs|Pablo Picasso|Leonardo da Vinci|Cleópatra|Napoleão|Frida Kahlo|Mahatma Gandhi|Marilyn Monroe|Charlie Chaplin|Michael Jordan|LeBron James|Serena Williams|Usain Bolt|Lewis Hamilton|Elvis Presley|Freddie Mercury|John Lennon|Bob Marley|David Bowie|Elton John|Paul McCartney|Mick Jagger|Prince|Whitney Houston|Céline Dion|Katy Perry|Justin Bieber|Ariana Grande|Selena Gomez|Dua Lipa|The Weeknd|Drake|Eminem|Snoop Dogg|Jay-Z|Kanye West|Kim Kardashian|Kylie Jenner|Jennifer Lopez|Britney Spears|Christina Aguilera|Miley Cyrus|Johnny Depp|Robert Downey Jr.|Chris Hemsworth|Scarlett Johansson|Margot Robbie|Emma Watson|Daniel Radcliffe|Jennifer Aniston|Julia Roberts|Meryl Streep|Tom Hanks|Morgan Freeman|Arnold Schwarzenegger|Sylvester Stallone|Jackie Chan|Bruce Lee|Walt Disney|Stan Lee|Steven Spielberg|Quentin Tarantino|Isaac Newton|Galileu Galilei|Charles Darwin|Stephen Hawking|Marie Curie|Nikola Tesla|Thomas Edison|Sigmund Freud|William Shakespeare|Van Gogh|Michelangelo|Beethoven|Mozart|Papa Francisco|Madre Teresa|Martin Luther King|Nelson Mandela|Rainha Elizabeth II|Princesa Diana|Príncipe William|Kate Middleton|Gordon Ramsay|Mr. Beast|Neil Armstrong|Kobe Bryant|Tom Brady|Roger Federer|Rafael Nadal|Novak Djokovic|Mike Tyson|Muhammad Ali|Michael Phelps|Simone Biles"},
+{id:"filmes",e:[0,1,2,3,4,7,8,9,10,11,12,13,14,17,18,21,22,23,24,25,26,27,28,29,30,32,33,34,37,38,39,40,41,42,85,89,93,95,98,108,120,121,123],h:[5,43,44,46,47,52,53,54,56,57,113,118,119,125,126,128,129],name:"Filmes e séries",w:"Cidade de Deus|Tropa de Elite|Central do Brasil|O Auto da Compadecida|Minha Mãe É uma Peça|Bacurau|Ainda Estou Aqui|Titanic|O Rei Leão|Toy Story|Harry Potter|Shrek|Procurando Nemo|Jurassic Park|Matrix|O Poderoso Chefão|De Volta para o Futuro|Avatar|Barbie|Oppenheimer|Meninas Malvadas|Velozes e Furiosos|Tubarão|Esqueceram de Mim|Os Vingadores|Forrest Gump|Coringa|Divertida Mente|Stranger Things|La Casa de Papel|Round 6|Breaking Bad|Friends|Game of Thrones|The Office|Wandinha|Bridgerton|O Senhor dos Anéis|Star Wars|Homem-Aranha|Frozen|Os Incríveis|Todo Mundo Odeia o Chris|Dona Flor e Seus Dois Maridos|Carandiru|Tropa de Elite 2|O Palhaço|Os Penetras|De Pernas pro Ar|Vai que Cola: O Filme|Loucas pra Casar|Se Eu Fosse Você|Lisbela e o Prisioneiro|Eu Tu Eles|O Homem que Copiava|Dois Filhos de Francisco|Cidade Baixa|Meu Nome Não É Johnny|A Vida É Bela|Gladiador|Coração Valente|Rocky|Rambo|O Exterminador do Futuro|Alien|Blade Runner|Psicose|O Iluminado|O Exorcista|Todo Mundo em Pânico|Pânico|It: A Coisa|Invocação do Mal|Annabelle|O Silêncio dos Inocentes|Seven|Clube da Luta|Pulp Fiction|Django Livre|Kill Bill|Bastardos Inglórios|Interestelar|A Origem|O Cavaleiro das Trevas|Capitão América|Homem de Ferro|Thor|Pantera Negra|Guardiões da Galáxia|Deadpool|Aquaman|Mulher-Maravilha|Duna|Top Gun|Missão Impossível|Meu Malvado Favorito|Lilo & Stitch|Mogli|Pinóquio|Mamma Mia!|La La Land|Diário de uma Paixão|A Culpa É das Estrelas|Crepúsculo|Jogos Vorazes|Divergente|Percy Jackson|As Crônicas de Nárnia|Piratas do Caribe|The Walking Dead|Grey's Anatomy|The Big Bang Theory|How I Met Your Mother|Euphoria|The Crown|Peaky Blinders|Narcos|Lost|Dark|Succession|Chiquititas|Carrossel|Malhação|Avenida Brasil|Pantanal|Mulheres de Areia|Roque Santeiro|Vale Tudo|Senhora do Destino|Verdades Secretas"},
+{id:"personagens",e:[0,2,6,11,12,13,14,15,16,17,21,22,23,24,25,26,27,29,30,31,32,33,34,37,38,59,60,61,62,63,64,65,66,70,71,72,75,76,77,83,84,88,89,90,91,92,94,95,99,106,121,122,123,129,130,131],h:[5,10,36,47,48,49,50,52,53,54,55,57,58,100,111,113,132],name:"Personagens",w:"Chaves|Seu Madruga|Chapolin Colorado|Nazaré Tedesco|Carminha|Odete Roitman|Capitão Nascimento|Dona Hermínia|João Grilo|Chicó|Zé Pequeno|Darth Vader|James Bond|Homer Simpson|Batman|Hermione|Jack Sparrow|Sherlock Holmes|Walter White|Rachel Green|Eleven|Mario|Super-Homem|Mulher-Maravilha|Gandalf|Indiana Jones|Saci-Pererê|Curupira|Mr. Bean|Pikachu|Sonic|Cebolinha|Mônica|Cascão|Magali|Emília do Sítio|Visconde de Sabugosa|Tio Patinhas|Cuca|Iara|Boitatá|Mula sem cabeça|Dona Florinda|Quico|Chiquinha|Professor Girafales|Seu Barriga|Jeca Tatu|Macunaíma|Capitu|Dom Casmurro|Zé do Caixão|Sinhozinho Malta|Tieta|Gabriela|Tia Nastácia|Dona Benta|Pedrinho|Narizinho|Mickey Mouse|Minnie|Pato Donald|Woody|Buzz Lightyear|Simba|Elsa|Olaf|Rapunzel|Ariel|Mulan|Peter Pan|Sininho|Alice no País das Maravilhas|Chapeleiro Maluco|Pinóquio|Harry Potter|Voldemort|Dumbledore|Hagrid|Frodo|Aragorn|Legolas|Gollum|Yoda|Luke Skywalker|Princesa Leia|Han Solo|Chewbacca|Homem de Ferro|Hulk|Thor|Capitão América|Thanos|Loki|Coringa|Mulher-Gato|Robin|Lex Luthor|Flash|Wolverine|Professor Xavier|Deadpool|Doutor Estranho|Jon Snow|Daenerys|Tyrion Lannister|Sheldon Cooper|Ross Geller|Joey Tribbiani|Chandler Bing|Michael Scott|Dwight Schrute|Dexter|Don Corleone|Forrest Gump|Rocky Balboa|Neo|Morpheus|Hannibal Lecter|Freddy Krueger|Chucky|Shrek|Burro do Shrek|Gato de Botas|Mufasa|Scar|Aladdin|Gênio da Lâmpada|Jasmine|Branca de Neve|Cruella|Malévola|Dobby"},
+{id:"musicas",e:[0,1,2,3,4,8,9,11,18,19,20,21,22,23,24,25,26,86,87,89,90,91,92,93,95,102,103,104,105,106,107,117,118,119,120,121,122,123,124,126,127,129,130,131],h:[7,16,29,30,35,37,38,42,44,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,70,71,72,73,75,77,78,79,80,81,82,83,84,85],name:"Músicas e artistas",w:"Garota de Ipanema|Aquarela do Brasil|Evidências|Ai Se Eu Te Pego|Show das Poderosas|Envolver|País Tropical|Tempo Perdido|Mamonas Assassinas|Tim Maia|Cazuza|Elis Regina|Marília Mendonça|Gusttavo Lima|Ludmilla|Pabllo Vittar|Jorge e Mateus|Seu Jorge|Bohemian Rhapsody|Billie Jean|Dancing Queen|Despacito|Thriller|Queen|Beatles|Legião Urbana|Titãs|Skank|Charlie Brown Jr.|Racionais MC's|Djavan|Maria Bethânia|Gal Costa|Raul Seixas|Luan Santana|Henrique e Juliano|Zezé Di Camargo e Luciano|Alceu Valença|Luiz Gonzaga|Michel Teló|Asa Branca|Detalhes|Garota Nacional|Exagerado|Como Uma Onda|Águas de Março|Mas Que Nada|Chega de Saudade|Faroeste Caboclo|Que País É Este|Pais e Filhos|Tente Outra Vez|Sozinho|Pense em Mim|Anna Julia|Lepo Lepo|Camaro Amarelo|Fui Fiel|Girassol|Largado às Traças|Infiel|Bebi Liguei|Medo Bobo|Atrasadinha|Malandramente|Dona de Mim|Vai Malandra|Raimundos|Paralamas do Sucesso|Barão Vermelho|Capital Inicial|Engenheiros do Hawaii|Detonautas|Jota Quest|Sandy e Junior|Roupa Nova|Rouge|KLB|Banda Calypso|Banda Eva|Chiclete com Banana|Exaltasamba|Raça Negra|Grupo Revelação|Thiaguinho|Pixote|Shape of You|Hello|Someone Like You|Smells Like Teen Spirit|Hotel California|Imagine|Let It Be|Yesterday|Stairway to Heaven|We Will Rock You|Another One Bites the Dust|Livin' on a Prayer|Sweet Child o' Mine|Wonderwall|Viva la Vida|Uptown Funk|Gangnam Style|Macarena|Waka Waka|Bad Guy|Blinding Lights|As It Was|Shake It Off|Umbrella|Poker Face|Single Ladies|Like a Prayer|Africa|Take On Me|Rolling in the Deep|Fix You|Nirvana|Metallica|AC/DC|Pink Floyd|Rolling Stones|Led Zeppelin|U2|Coldplay|Maroon 5|One Direction|BTS|BLACKPINK|ABBA|Bee Gees|Backstreet Boys"},
+{id:"animais",e:[0,1,2,3,4,5,6,10,11,12,13,14,17,19,20,23,24,27,30,31,32,33,34,36,37,38,39,40,42,43,44,46,47,48,49,50,51,53,54,55,56,57,59,60,61,63,64,67,69,72,75,76,79,81,82,83,84,85,86,87,89,91,100,104,105,107,113,114,115,116,118,119,120,121,123,124,125,126,132,133],h:[26,68,77,78,88,92,93,94,95,96,97,98,99,102,103,106,109,112,122,128,129,135],name:"Animais",w:"Capivara|Onça-pintada|Tucano|Bicho-preguiça|Tamanduá|Arara-azul|Jacaré|Boto-cor-de-rosa|Mico-leão-dourado|Tatu|Pinguim|Canguru|Girafa|Elefante|Polvo|Flamingo|Camaleão|Coala|Tubarão-martelo|Pavão|Galinha|Cavalo-marinho|Morcego|Panda|Gorila|Lhama|Ornitorrinco|Avestruz|Lagosta|Urubu|Golfinho|Baleia|Joaninha|Borboleta|Coruja|Lobo-guará|Tartaruga|Esquilo|Rinoceronte|Hipopótamo|Zebra|Ouriço|Leão|Tigre|Urso-polar|Urso-pardo|Lobo|Raposa|Cachorro|Gato|Coelho|Rato|Hamster|Porco|Vaca|Ovelha|Cabra|Pato|Ganso|Peru|Cisne|Águia|Falcão|Papagaio|Beija-flor|Pelicano|Gaivota|Sapo|Perereca|Cobra|Jiboia|Sucuri|Crocodilo|Lagarto|Iguana|Tartaruga-marinha|Foca|Leão-marinho|Morsa|Orca|Água-viva|Estrela-do-mar|Caranguejo|Camarão|Lula|Cavalo|Burro|Camelo|Dromedário|Bisão|Alce|Veado|Jaguatirica|Gambá|Quati|Lontra|Ariranha|Anta|Cutia|Macaco-prego|Chimpanzé|Orangotango|Mandril|Hiena|Chita|Leopardo|Pantera-negra|Tubarão-branco|Raia|Piranha|Pirarucu|Peixe-palhaço|Baiacu|Abelha|Formiga|Aranha|Escorpião|Grilo|Cigarra|Libélula|Mosquito|Barata|Louva-a-deus|Vaga-lume|Caracol|Minhoca|Pombo|Sabiá|Bem-te-vi|João-de-barro|Garça|Jabuti|Galo|Pintinho|Tamanduá-bandeira|Lobo-marinho"},
+{id:"comidas",e:[0,1,2,3,4,5,9,10,11,16,17,25,26,27,28,30,31,32,33,36,37,38,39,40,42,43,44,55,56,58,60,62,68,71,77,78,79,80,82,83,84,87,88,89,92,93,94,95,96,97,98,99,100,101,102,103,104,111,112,113,117,118,119,120,121],h:[12,22,23,34,35,45,47,48,49,50,51,52,53,54,59,63,65,72,90,107,108,109,122],name:"Comidas e bebidas",w:"Feijoada|Brigadeiro|Pão de queijo|Coxinha|Açaí|Caipirinha|Pastel de feira|Moqueca|Acarajé|Churrasco|Farofa|Tapioca|Pamonha|Quindim|Água de coco|Caldo de cana|Pudim|Picanha|Mandioca frita|Cuscuz|Beijinho|Paçoca|Tacacá|Baião de dois|Strogonoff|Pizza|Sushi|Cachorro-quente|Pipoca|Chimarrão|Lasanha|Hambúrguer|Sorvete|Panetone|Vatapá|Bolo de rolo|Misto-quente|Milkshake|Churros|Tacos|Ovo frito|Sopa de feijão|Arroz com feijão|Bife acebolado|Frango assado|Galinhada|Escondidinho|Carne de sol|Bobó de camarão|Caruru|Pato no tucupi|Maniçoba|Tutu de feijão|Virado à paulista|Feijão tropeiro|Pão francês|Bolo de cenoura|Bolo de fubá|Bolo de chocolate|Romeu e Julieta|Cocada|Pé de moleque|Canjica|Curau|Arroz-doce|Maria-mole|Rapadura|Goiabada|Doce de leite|Sonho|Rabanada|Pão de mel|Bem-casado|Torta de limão|Mousse de maracujá|Salada de frutas|Vitamina de banana|Suco de laranja|Café com leite|Cafezinho|Cerveja|Chopp|Refrigerante|Picolé|Algodão-doce|Maçã do amor|Espetinho|Empada|Esfiha|Kibe|Risole|Enroladinho de salsicha|Batata frita|Nuggets|X-burguer|X-salada|Mortadela|Presunto|Queijo coalho|Requeijão|Iogurte|Mamão|Melancia|Abacaxi|Manga|Jabuticaba|Caju|Pitanga|Graviola|Cupuaçu|Jaca|Banana|Morango|Uva|Salpicão|Maionese|Purê de batata|Omelete|Ovo cozido|Torrada|Panqueca|Waffle|Cuca"},
+{id:"marcas",e:[0,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,25,26,27,28,29,36,37,38,39,40,41,42,43,44,45,53,54,55,58,65,85,86,87,88,89,90,91,100,101,102,113,118,120,121,136,137,138],h:[33,48,49,50,51,52,56,57,60,61,66,70,71,72,75,77,79,80,81,84,95,96,105,106,109,111,115,125,126,127,129,130,131,132,133,134,135],name:"Marcas",w:"Havaianas|Natura|O Boticário|Nubank|iFood|Guaraná Antarctica|Magazine Luiza|Mercado Livre|Itaú|Petrobras|Globo|Coca-Cola|McDonald's|Apple|Netflix|Nike|Adidas|Google|Instagram|WhatsApp|Uber|Spotify|Lego|Nutella|Nescau|Brahma|Samsung|Amazon|Disney|Ferrari|Bob's|Casas Bahia|Renner|Kibon|Bombril|Tesla|PlayStation|Xbox|Burger King|Starbucks|TikTok|YouTube|Fanta|Pepsi|Sprite|Skol|Heineken|Itaipava|Dolly|Sadia|Perdigão|Seara|Friboi|Nestlé|Garoto|Lacta|Bauducco|Trakinas|Oreo|Toddy|Danone|Yakult|Ypê|OMO|Dove|Colgate|Sensodyne|Gillette|Nivea|Avon|Jequiti|Eudora|Hering|Lacoste|Zara|C&A|Riachuelo|Olympikus|Puma|Reebok|Vans|Converse|Ray-Ban|Rolex|Casio|Fiat|Volkswagen|Chevrolet|Toyota|Honda|BMW|Mercedes-Benz|Ford|Hyundai|Jeep|Yamaha|Harley-Davidson|Azul|Gol|LATAM|Banco do Brasil|Caixa|Bradesco|Santander|Inter|PicPay|Mercado Pago|Shopee|AliExpress|Americanas|Shein|OLX|Telegram|Facebook|Twitter|Kwai|Twitch|Discord|Microsoft|Intel|Nintendo|Sony|LG|Motorola|Xiaomi|Positivo|Tramontina|Mondial|Brastemp|Consul|Electrolux|Arno|Faber-Castell|Tilibra|Bic|Chevrolet Onix|Gucci|Louis Vuitton|Chanel|Prada"},
+{id:"acoes",e:[0,1,4,5,6,7,8,9,10,11,13,14,16,17,18,19,21,23,24,27,28,29,32,33,35,36,37,38,39,41,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,71,72,73,74,75,76,77,78,79,80,81,83,84,87,88,89,90,94,96,100,102,104,105,106,107],h:[15,25,26,40,69,70,85,86,92,93,95,98],name:"Ações para imitar",w:"Trocar uma fralda|Pedir em casamento|Andar de patins|Dançar forró|Sambar no Carnaval|Fazer churrasco|Pegar onda|Tirar uma selfie|Passar protetor solar|Dirigir no trânsito|Pescar|Fazer embaixadinha|Pular corda|Escovar os dentes|Lavar louça|Ordenhar uma vaca|Escalar uma montanha|Cortar cebola|Pegar ônibus lotado|Matar um pernilongo|Fazer yoga|Andar a cavalo|Jogar boliche|Tocar violão|Fazer um bolo|Remar uma canoa|Abrir guarda-chuva no vento|Mergulhar|Desfilar na passarela|Gravar uma dancinha|Esperar o elevador|Tomar banho gelado|Soprar vela de aniversário|Fugir de uma abelha|Montar uma barraca|Brigar com o despertador|Passar roupa|Cortar o cabelo|Tomar sorvete no calor|Dar um abraço|Pedir silêncio|Atravessar a rua|Chamar um táxi|Esperar na fila|Ler um livro|Digitar no computador|Falar ao telefone|Jogar videogame|Assistir televisão|Tomar um café|Fritar um ovo|Lavar o carro|Cortar a grama|Varrer a casa|Regar as plantas|Arrumar a cama|Fazer compras|Empurrar o carrinho de supermercado|Correr da chuva|Pisar em uma poça|Tropeçar|Espirrar|Bocejar|Dar risada|Chorar de rir|Cantar no chuveiro|Dançar funk|Dançar valsa|Fazer pose para foto|Tirar a roupa do varal|Passar fio dental|Cortar as unhas|Fazer a barba|Pintar as unhas|Fazer exercício na academia|Nadar|Boiar na piscina|Andar de montanha-russa|Andar de bicicleta|Andar de moto|Dar partida no carro|Trocar o pneu|Pedir carona|Pedir desculpa|Dar parabéns|Fazer um discurso|Fazer pegadinha|Contar uma piada|Jogar xadrez|Jogar truco|Soltar pipa|Brincar de pique-esconde|Jogar bola de gude|Tocar bateria|Tocar piano|Tocar saxofone|Tomar chá|Acender uma vela|Acender a churrasqueira|Furar fila|Acordar atrasado|Correr para pegar o ônibus|Esquecer a senha|Procurar o celular que está na mão|Dar bom dia|Fazer careta|Dar um beijo|Fazer cócegas"},
+{id:"profissoes",e:[0,1,2,3,4,6,7,8,9,10,11,12,13,15,16,17,18,19,20,21,24,25,26,29,31,32,33,34,35,36,37,39,40,41,42,54,55,56,58,59,61,70,71,72,74,76,77,79,86,89,90,91,100,101,103,104,105,115,118,124],h:[47,48,49,51,63,66,67,69,73,75,87,93,96,97,102,107,111,113,116,119,121,123],name:"Profissões",w:"Médico|Professor|Bombeiro|Cozinheiro|Pedreiro|Serralheiro|Eletricista|Motorista de ônibus|Padeiro|Cabeleireiro|Dentista|Piloto de avião|Palhaço|Astronauta|Juiz de futebol|Garçom|Jornalista|Programador|Fotógrafo|Veterinário|Salva-vidas|Jardineiro|Pintor de parede|Mágico|Cantor|Policial|Cirurgião|Maquiador|Tatuador|Faxineiro|Costureira|Advogado|Arquiteto|Mecânico|Fazendeiro|Pescador|Carteiro|Segurança|Barista|Entregador|Engenheiro|Enfermeiro|Psicólogo|Nutricionista|Fisioterapeuta|Farmacêutico|Biólogo|Químico|Físico|Matemático|Cientista|Pesquisador|Artista|Escultor|Ator|Atriz|Dançarino|Maestro|Músico|DJ|Locutor|Apresentador|Repórter|Editor|Escritor|Poeta|Tradutor|Bibliotecário|Diretor de cinema|Produtor|Youtuber|Influenciador|Designer|Ilustrador|Chef de cozinha|Sommelier|Confeiteiro|Açougueiro|Feirante|Vendedor|Caixa de supermercado|Gerente|Contador|Banqueiro|Corretor de imóveis|Vigia|Porteiro|Zelador|Frentista|Taxista|Motoboy|Caminhoneiro|Marinheiro|Capitão de navio|Mergulhador|Astrônomo|Geólogo|Arqueólogo|Historiador|Filósofo|Prefeito|Deputado|Diplomata|Soldado|Detetive|Delegado|Paramédico|Anestesista|Pediatra|Cardiologista|Dermatologista|Ortodontista|Massagista|Esteticista|Manicure|Barbeiro|Ourives|Marceneiro|Encanador|Vidraceiro|Soldador|Costureiro|Sapateiro|Alfaiate|Padre|Pastor|Monge"},
+{id:"esportes",e:[0,1,2,3,4,5,6,7,8,9,10,11,14,15,16,17,23,27,28,29,30,31,32,33,34,36,37,38,39,40,70,74,75,76,95,98,101,105,106,107,109,110,111,112,117],h:[13,20,43,44,45,46,47,50,51,52,54,55,56,57,61,62,67,71,72,77,82,86,90,92,93,96,115],name:"Esportes",w:"Futebol|Vôlei de praia|Basquete|Natação|Surfe|Skate|Judô|Capoeira|Jiu-jítsu|Tênis|Fórmula 1|Ginástica artística|Handebol|Peteca|Futevôlei|Corrida de rua|Ciclismo|Boxe|Esgrima|Tiro com arco|Salto com vara|Remo|Hipismo|Golfe|Beisebol|Rúgbi|Hóquei|Patinação no gelo|Maratona|Levantamento de peso|Pênalti|Cartão vermelho|Escanteio|Impedimento|Saque|Cesta de três pontos|Copa do Mundo|Olimpíadas|Maracanã|Vôlei|Atletismo|Corrida de obstáculos|Salto em distância|Salto triplo|Arremesso de peso|Lançamento de dardo|Lançamento de martelo|Decatlo|Triatlo|Ginástica rítmica|Salto ornamental|Nado sincronizado|Polo aquático|Canoagem|Vela|Windsurf|Kitesurf|Stand up paddle|Esqui|Snowboard|Patinação artística|Curling|Bobsled|Taekwondo|Karatê|Muay thai|MMA|Luta livre|Sumô|Badminton|Tênis de mesa|Squash|Padel|Beach tennis|Futsal|Futebol de areia|Futebol americano|Críquete|Corrida de cavalos|Rodeio|Tiro esportivo|Paraquedismo|Asa-delta|Parapente|Alpinismo|Escalada|Rapel|Patins|BMX|Mountain bike|Motocross|Kart|Rali|MotoGP|Pesca esportiva|Xadrez|Bocha|Boliche|Sinuca|Dardos|Pole dance|Crossfit|Pilates|Zumba|Hidroginástica|Gol de placa|Drible|Falta|Árbitro de vídeo|Torcida|Mascote|Pódio|Medalha de ouro|Bicicleta (chute)|Chapéu (drible)|Cobertura (vôlei)|Ace (tênis)|Slam dunk"},
+{id:"lugares",e:[0,1,2,3,8,9,17,21,22,23,24,25,26,27,28,29,30,33,34,35,36,64,65,66,69,71,72,73,76,77,78,79,80,81,82,90,91,97,99,101,102,103,105,106,107,108,109,110,111,112,113],h:[11,40,41,43,44,47,51,52,53,54,55,56,57,58,59,60,61,62,63,68,74,83,87,89,94,95,96,98,100,104,115,116,117,118,119],name:"Lugares",w:"Cristo Redentor|Pão de Açúcar|Fernando de Noronha|Foz do Iguaçu|Pelourinho|Lençóis Maranhenses|Pantanal|Amazônia|Copacabana|Avenida Paulista|Ibirapuera|Jalapão|Chapada Diamantina|Gramado|Bonito|Paraty|Ouro Preto|Brasília|Manaus|Recife|Florianópolis|Torre Eiffel|Estátua da Liberdade|Coliseu|Muralha da China|Machu Picchu|Pirâmides do Egito|Big Ben|Taj Mahal|Disney World|Times Square|Santorini|Cataratas do Niágara|Grand Canyon|Veneza|Dubai|Tóquio|Beto Carrero World|Hopi Hari|Mercado Municipal|Teatro Amazonas|Rio São Francisco|Rio Amazonas|Ver-o-Peso|Praia do Forte|Jericoacoara|Porto de Galinhas|Maragogi|Arraial do Cabo|Búzios|Angra dos Reis|Ilha Grande|Ilhabela|Campos do Jordão|Canela|Serra Gaúcha|Vale dos Vinhedos|Chapada dos Veadeiros|Serra da Capivara|Brotas|Rio Quente|Caldas Novas|Morumbi|Mineirão|Louvre|Notre-Dame|Arco do Triunfo|Champs-Élysées|Versalhes|Torre de Pisa|Fontana di Trevi|Vaticano|Capela Sistina|Sagrada Família|Alhambra|Stonehenge|Palácio de Buckingham|London Eye|Ponte Golden Gate|Hollywood|Las Vegas|Central Park|Empire State|Alcatraz|Cancún|Havana|Ilha de Páscoa|Ilhas Galápagos|Patagônia|Salar de Uyuni|Muro de Berlim|Portão de Brandemburgo|Oktoberfest|Amsterdã|Acrópole|Hagia Sophia|Petra|Burj Khalifa|Angkor Wat|Monte Fuji|Grande Barreira de Corais|Ópera de Sydney|Monte Everest|Deserto do Saara|Kilimanjaro|Antártida|Polo Norte|Lisboa|Madri|Barcelona|Paris|Londres|Nova York|Buenos Aires|Cidade do México|Ushuaia|Lagoa dos Patos|Pico da Bandeira|Rua 25 de Março|Museu do Futebol"},
+{id:"objetos",e:[0,1,2,3,4,6,8,11,12,13,14,15,16,17,18,20,21,23,25,28,29,30,31,32,36,37,38,39,40,41,42,43,44,45,46,54,55,57,58,59,60,63,64,65,66,68,70,72,73,74,75,76,77,78,79,80,82,83,84,85,86,87,88,89,90,91,92,93,94,95,97,98,99,100,101,102,103,104,105,106,107,108,114,115,116,118,119,120,125,126,127,129,130,131,132,133],h:[9,19,24,26,34,35,47,48,49,50,51,52,53,56,62,67,69,71,96,109,110,111,112,117,121,122,123,124,128,134],name:"Objetos do dia a dia",w:"Guarda-chuva|Chinelo|Escova de dente|Controle remoto|Travesseiro|Cadeira de praia|Ventilador|Panela de pressão|Liquidificador|Chaveiro|Carregador|Fone de ouvido|Óculos de sol|Relógio de pulso|Espelho|Tesoura|Martelo|Vassoura|Balde|Abajur|Despertador|Mochila|Guarda-roupa|Cobertor|Tábua de passar|Cadeado|Fita crepe|Régua|Calculadora|Bola de futebol|Bicicleta|Geladeira|Micro-ondas|Chuveiro elétrico|Rede de dormir|Cuia de chimarrão|Garrafa térmica|Pente|Colher|Garfo|Faca|Prato|Copo|Xícara|Caneca|Panela|Frigideira|Tábua de corte|Abridor de lata|Saca-rolhas|Peneira|Ralador|Rolo de macarrão|Escorredor|Garrafa|Jarra|Bandeja|Sofá|Mesa|Cadeira|Cama|Estante|Cômoda|Tapete|Cortina|Quadro|Vaso|Lustre|Luminária|Interruptor|Tomada|Extensão|Lâmpada|Pilha|Vela|Fósforo|Isqueiro|Chave|Carteira|Bolsa|Mala|Guarda-sol|Boné|Chapéu|Cinto|Gravata|Meia|Sapato|Tênis|Sandália|Anel|Colar|Brinco|Pulseira|Escova de cabelo|Secador|Chapinha|Perfume|Batom|Esmalte|Shampoo|Sabonete|Toalha|Papel higiênico|Fralda|Chupeta|Mamadeira|Carrinho de bebê|Boneca|Pião|Bambolê|Ioiô|Pipa|Giz|Lápis|Caneta|Borracha|Apontador|Caderno|Estojo|Cola|Grampeador|Calendário|Relógio de parede|Cofrinho|Termômetro|Balança|Lupa|Binóculo|Bússola|Mapa|Câmera|Violão|Tambor|Apito"},
+{id:"desenhos",e:[0,1,2,3,5,6,7,8,9,11,12,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,44,46,47,52,53,54,55,67,70,84,89,90,91,92,93,94,95,96,97,98,100,101,102,103,104,105,112,115],h:[36,37,38,39,40,42,43,45,48,50,51,57,60,63,64,65,66,68,69,71,72,73,74,75,76,77,79,81,82,83,86,87,88,106,107,108,109,110,111,113,114,116],name:"Desenhos e animações",w:"Bob Esponja|Tom e Jerry|Pica-Pau|Os Simpsons|Rick e Morty|Pokémon|Dragon Ball|Naruto|Turma da Mônica|Peppa Pig|Bluey|Patrulha Canina|Ben 10|Os Jovens Titãs|As Meninas Superpoderosas|Hora de Aventura|Scooby-Doo|Corrida Maluca|Pantera Cor-de-Rosa|Pernalonga|Pateta|Branca de Neve|Cinderela|Aladdin|A Bela e a Fera|Moana|Encanto|Zootopia|Ratatouille|Wall-E|Monstros S.A.|Carros|Kung Fu Panda|Madagascar|A Era do Gelo|Minions|Dexter|Johnny Bravo|Vaca e Frango|Pinky e Cérebro|Animaniacs|Looney Tunes|Zé Colmeia|Manda-Chuva|Os Flintstones|Os Jetsons|Mickey Mouse|Pato Donald|DuckTales|Chip e Dale|Ursinhos Carinhosos|Meu Pequeno Pônei|He-Man|Thundercats|Caverna do Dragão|Cavaleiros do Zodíaco|Digimon|Yu-Gi-Oh!|Sailor Moon|One Piece|Bleach|Attack on Titan|Demon Slayer|Jujutsu Kaisen|Death Note|My Hero Academia|Hunter x Hunter|Os Padrinhos Mágicos|Danny Phantom|Kim Possible|Phineas e Ferb|Gravity Falls|Steven Universo|Os Thornberrys|Rugrats|Hey Arnold!|Jimmy Nêutron|Backyardigans|Dora Aventureira|Show da Luna|Galinha Pintadinha|Cocoricó|Mundo Bita|Turma da Mônica Jovem|Sítio do Picapau Amarelo|Castelo Rá-Tim-Bum|Pocoyo|Masha e o Urso|Irmão do Jorel|Tarzan|Hércules|Pocahontas|Enrolados|A Bela Adormecida|A Pequena Sereia|Peter Pan|Dumbo|Bambi|Os Aristogatas|A Dama e o Vagabundo|101 Dálmatas|Lilo & Stitch|Valente|Up: Altas Aventuras|Soul|Coco|Luca|Red: Crescer É uma Fera|Raya e o Último Dragão|Ralph Quebra-Tudo|Meu Amigãozão|Como Treinar o Seu Dragão|Rio|Rango|Trolls|Sing|Os Pinguins de Madagascar"},
+{id:"internet",e:[0,1,2,4,5,6,7,8,9,10,12,13,14,17,18,20,21,22,24,25,28,29,30,32,36,40,44,46,50,51,74,92,93,95,96,98,99,110,113,114,120],h:[35,45,57,58,59,60,61,62,63,64,65,66,69,73,83,84,90,105,106,107,108,115,116,117,118,119,121],name:"Internet e redes",w:"Meme|Emoji|Story|Reels|Hashtag|Print|Figurinha|Áudio de WhatsApp|Grupo da família|Bom dia com flor|Live|Influenciador|Trend|Filtro|Selfie|Dancinha do TikTok|Mensagem apagada|Visualizado e não respondido|Wi-Fi caindo|Senha esquecida|Notificação|Curtida|Seguidor|Perfil privado|Spoiler|Fake news|Link quebrado|Playlist|Podcast|Unboxing|Tutorial|Vlog|Streamer|Cancelado|Viralizar|Stalkear|Bloquear|Vaquinha online|Print de conversa|Figurinha animada|GIF|Áudio de 5 minutos|Perfil fake|Foto de perfil|Link na bio|Melhores amigos|Enquete|Caixinha de perguntas|Marcar alguém|Compartilhar|Salvar post|Comentar|Mensagem não lida|Digitando…|Status do WhatsApp|Grupo de trabalho|Corrente de WhatsApp|Hater|Lacrar|Cringe|Crush|Bugar|Flopar|Mitar|Shippar|Fandom|Fanfic|Deixar de seguir|Dar block|Stalker|Spam|Pop-up|Cookie|Captcha|Login|Perfil verificado|Selo azul|Seguidores comprados|Reação|Tendência|Desafio viral|Dublagem|Reaction|Storytime|Receita de 1 minuto|Vídeo de gatinho|Vídeo de cachorro|Pegadinha|Gameplay|Doação na live|Super chat|Tela azul|Download|Upload|Carregando…|Buffering|Streaming|Maratona de série|Trailer|Legenda|Dublado|Senha do Wi-Fi|Hotspot|Linha do tempo|Feed|Algoritmo|Engajamento|Alcance|Publi|Cupom de desconto|Review|Unboxing de celular|Tutorial de maquiagem|Cover|Remix|Duelo de rimas|Treta|Cancelamento|Textão|Print do erro|Meme de gato|Meme da firula"},
+{id:"games",e:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,24,25,26,28,29,30,31,32,39,41,42,46,49,53,56,57,58,59,60,62,63,64,66,68,74,76,77,79,81,82,83,84,85,86,87,88,89,90,92,93,98,99,100,101,104,106,108,109,110,116,117,122,123,126],h:[22,33,36,37,38,40,44,47,48,50,51,61,65,69,70,71,72,73,75,78,94,95,96,97,102,103,105,107,111,112,113,114,115,118,119,120,121,124,125,127,128,129,130],name:"Games",w:"Mario Kart|Minecraft|Fortnite|Free Fire|FIFA|The Sims|Zelda|Pac-Man|Tetris|Among Us|Roblox|GTA|Counter-Strike|League of Legends|Candy Crush|Angry Birds|Pokémon GO|Donkey Kong|Street Fighter|Mortal Kombat|God of War|Call of Duty|Stardew Valley|Valorant|Clash Royale|Subway Surfers|Just Dance|Guitar Hero|Super Nintendo|Mega Drive|Atari|Game Boy|Joystick|Fliperama|Zerar o jogo|Lag|Respawn|Chefão final|Save game|Super Mario Bros|Metroid|Kirby|Super Smash Bros|Animal Crossing|Splatoon|Final Fantasy|Resident Evil|Silent Hill|Metal Gear Solid|Assassin's Creed|Far Cry|Red Dead Redemption|The Witcher|Skyrim|Elden Ring|Dark Souls|Cyberpunk 2077|Overwatch|Apex Legends|PUBG|Warzone|Rainbow Six|Dota 2|World of Warcraft|Diablo|StarCraft|Age of Empires|Civilization|SimCity|Cities: Skylines|Hearthstone|Hades|Celeste|Hollow Knight|Terraria|Fall Guys|Rocket League|Brawl Stars|Genshin Impact|Plants vs. Zombies|Cut the Rope|Flappy Bird|2048|Fruit Ninja|Temple Run|Jogo da Cobrinha|Campo Minado|Paciência|Dama|Uno|Banco Imobiliário|Detetive|Jogo da Vida|War|Imagem e Ação|Jenga|Pega-Vareta|Combate|Genius|Tamagotchi|Tekken|Crash Bandicoot|Spyro|Rayman|Sonic|Streets of Rage|Bomberman|Contra|Duck Hunt|Mario Party|Pokémon Red|Dragon Quest|Fire Emblem|Persona 5|Undertale|Lego Star Wars|Need for Speed|Gran Turismo|Forza Horizon|Left 4 Dead|Portal|Half-Life|Doom|Halo|Gears of War|Uncharted|The Last of Us|Horizon Zero Dawn|Ghost of Tsushima|Spider-Man (PS4)|Batman: Arkham Asylum"},
+{id:"festas",e:[0,1,3,4,5,6,7,9,10,11,12,13,14,15,16,17,18,19,20,21,27,35,36,37,56,57,63,64,69,79,80,87,92,93,94,96,98,99,101,102,105,106],h:[8,22,23,24,25,26,41,43,50,51,52,53,54,55,58,59,60,74,76,77,82,84,86,103,107,108,109],name:"Festas e tradições",w:"Carnaval|Festa junina|Quadrilha|Fogueira|Natal|Papai Noel|Ceia de Natal|Réveillon|Pular sete ondinhas|Amigo oculto|Bolo de aniversário|Páscoa|Ovo de Páscoa|Dia das Mães|Dia dos Namorados|Halloween|Doces ou travessuras|Casamento|Buquê da noiva|Chá de bebê|Formatura|Batizado|Cavalgada|Bumba meu boi|Círio de Nazaré|Parintins|Folia de Reis|Festa de São João|Churrasco de domingo|Chá de panela|Despedida de solteira|Lua de mel|Bingo|Piñata|Balão de gás|Confete|Serpentina|Fantasia|Bloco de rua|Sexta-feira Santa|Semana Santa|Corpus Christi|Dia de Finados|Dia de Reis|Dia das Crianças|Dia dos Pais|Dia do Trabalhador|Sete de Setembro|Proclamação da República|Consciência Negra|Festa de Iemanjá|Lavagem do Bonfim|Cavalhada|Festa do Peão de Barretos|Oktoberfest de Blumenau|Festa da Uva|Queima de fogos|Ano-Novo|Calcinha ou cueca nova no Réveillon|Lentilha da sorte|Romã|Bolo de noiva|Chá revelação|Festa surpresa|Festa à fantasia|Festa do pijama|Feijoada de sábado|Baile de máscaras|Baile de formatura|Karaokê|Roda de samba|Pagode|Forró|Arraiá|Pau de sebo|Pescaria|Correio elegante|Barraca do beijo|Casamento na roça|Noivo|Madrinha|Padrinho|Daminha|Aliança|Bodas de prata|Aniversário de 15 anos|Valsa de debutante|Parabéns pra você|Bolo com velinha|Lembrancinha|Convite|Cartão de Natal|Árvore de Natal|Presépio|Pisca-pisca|Rabanada de Natal|Peru de Natal|Fantasia de Halloween|Abóbora de Halloween|Trio elétrico|Bloco carnavalesco|Escola de samba|Rainha da bateria|Mestre-sala|Passista|Fantasia de carnaval|Quarta-feira de Cinzas|Festa de São Pedro|Festa de Santo Antônio|Festa de São Cosme e Damião"},
+{id:"tecnologia",e:[0,1,2,3,4,5,7,8,9,10,11,12,13,14,18,19,20,21,24,26,27,29,30,34,35,37,38,39,40,41,42,43,44,46,47,48,49,50,51,52,54,55,56,60,61,65,66,68,69,70,72,74,84,88,89,90,96,97,110,113,114,115,116,117,118],h:[6,25,28,45,57,59,62,67,73,75,76,78,79,80,81,82,94,95,98,99,102,104,111,112],name:"Tecnologia",w:"Roteador|Pen drive|Teclado|Mouse|Monitor|Notebook|Servidor|Nuvem|Senha|Antivírus|Hacker|Aplicativo|Inteligência artificial|Robô|Drone|Impressora 3D|Realidade virtual|QR Code|Bluetooth|Wi-Fi|Bateria|Cabo USB|Tela trincada|Atualização|Backup|Banco de dados|Código|Bug|Firewall|Smartwatch|Fone sem fio|Câmera de segurança|Controle de videogame|Satélite|GPS|Pix|Cartão por aproximação|Assistente virtual|Tablet|Caixa de som|Smartphone|Carregador portátil|Fone Bluetooth|Caixa de som Bluetooth|Smart TV|Chromecast|Alexa|Siri|ChatGPT|Robô aspirador|Câmera digital|GoPro|Tripé|Ring light|Microfone|Webcam|Headset|Mousepad|Teclado mecânico|Placa de vídeo|Processador|Memória RAM|HD externo|SSD|Cartão de memória|CD|DVD|Disquete|Fita VHS|Walkman|iPod|Tijolão (celular antigo)|Orelhão|Pager|Fax|Máquina de escrever|Calculadora científica|Computador de mesa|Gabinete|Estabilizador|Nobreak|Cabo de rede|Fibra óptica|Antena|Carro elétrico|Patinete elétrico|Painel solar|Energia eólica|Cartão de crédito|Maquininha de cartão|Caixa eletrônico|Biometria|Reconhecimento facial|Impressão digital|Autenticação em dois fatores|Criptografia|Criptomoeda|Bitcoin|Blockchain|Metaverso|Realidade aumentada|Robótica|Algoritmo|Programação|Data center|Computação em nuvem|Tela touch|Teclado virtual|Fone com fio|Cabo HDMI|Controle de TV|Placa-mãe|Sistema operacional|Windows|Linux|Android|iPhone|Playstation 5|Kindle"},
+{id:"obra",e:[0,1,2,3,4,5,6,7,10,11,12,13,15,17,18,19,20,21,22,23,24,25,26,27,29,30,31,32,40,41,43,49,50,52,66,67,73,80,83,90,91,126,130,131],h:[8,28,35,36,37,38,39,42,44,45,46,47,48,51,53,54,55,56,57,58,60,61,62,63,65,68,69,71,72,74,75,76,78,79,81,82,84,85,86,87,88,89,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,111,112,113,114,117,118,119,122,123,124,125,127,128,129,132,133],name:"Ferramentas e obra",w:"Martelo|Chave de fenda|Alicate|Serra|Furadeira|Parafuso|Prego|Trena|Nível|Colher de pedreiro|Betoneira|Carrinho de mão|Capacete|Luva de proteção|Máscara de solda|Esmerilhadeira|Maçarico|Solda|Lixa|Tinta|Rolo de pintura|Escada|Andaime|Cimento|Tijolo|Telha|Cano de PVC|Fio elétrico|Disjuntor|Portão|Grade de janela|Cadeado|Dobradiça|Corrimão|Parafusadeira|Chave inglesa|Morsa|Torno|Tubo de aço|Cavalete|Pá|Enxada|Picareta|Marreta|Talhadeira|Desempenadeira|Prumo|Linha de pedreiro|Esquadro|Serrote|Serra circular|Serra tico-tico|Lixadeira|Plaina|Formão|Grosa|Torquês|Alicate de corte|Chave de boca|Chave Philips|Chave Allen|Rebitadeira|Grampo|Furadeira de impacto|Broca|Bucha|Rolo de tinta|Pincel|Trincha|Espátula|Massa corrida|Gesso|Argamassa|Areia|Brita|Cal|Rejunte|Azulejo|Piso|Porcelanato|Madeira|Compensado|MDF|Tábua|Viga|Pilar|Laje|Alicerce|Fundação|Vergalhão|Aço inox|Alumínio|Chapa de aço|Cantoneira|Barra chata|Metalon|Perfil U|Tubo quadrado|Eletrodo|Solda MIG|Solda TIG|Disco de corte|Disco de desbaste|Esmeril|Bigorna|Forja|Dobradeira|Calandra|Guilhotina|Policorte|Compressor|Pistola de pintura|Primer|Zarcão|Tinta esmalte|Verniz|Fechadura|Trinco|Tranca|Portão basculante|Portão de correr|Porta de aço|Guarda-corpo|Escada caracol|Toldo|Cobertura|Telhado|Calha|Rufo|Coifa|Óculos de proteção|Bota de segurança|Avental de raspa|Protetor auricular"},
+{id:"natureza",e:[0,1,2,3,5,6,7,8,9,10,11,12,13,14,15,16,18,19,25,27,35,36,37,38,39,53,60,70,72,73,74,75,76,81,82,83,84,92,93,94,102,103,104,105,106,107,108,109,110,113,121,122,123,127,131,132,133,135,138,139],h:[17,20,22,24,26,30,33,41,47,48,56,57,58,59,62,63,64,65,66,67,68,69,78,79,91,95,96,101,111,112,114,115,117,118,125,126,128,134,137,140],name:"Natureza e universo",w:"Vulcão|Arco-íris|Cachoeira|Deserto|Geleira|Floresta|Tempestade|Furacão|Eclipse|Lua cheia|Estrela cadente|Cometa|Oceano|Ilha|Caverna|Montanha|Rio|Pântano|Terremoto|Neve|Areia movediça|Maré|Coral|Savana|Cânion|Aurora boreal|Orvalho|Raio|Trovão|Trilha|Mangue|Cerrado|Caatinga|Pampa|Mata Atlântica|Sol|Marte|Via Láctea|Buraco negro|Saturno|Planície|Planalto|Colina|Vale|Penhasco|Duna|Oásis|Tundra|Taiga|Floresta tropical|Selva|Campo|Pradaria|Lago|Lagoa|Riacho|Nascente|Corredeira|Delta|Estuário|Praia|Recife de coral|Atol|Península|Baía|Golfo|Fiorde|Arquipélago|Rochedo|Gruta|Fóssil|Cristal|Diamante|Ouro|Rubi|Esmeralda|Lava|Cratera|Gêiser|Fonte termal|Avalanche|Tornado|Tsunami|Enchente|Seca|Geada|Granizo|Nevoeiro|Neblina|Chuva de verão|Garoa|Vendaval|Brisa|Vento|Nuvem|Ciclone|El Niño|Lua nova|Lua crescente|Constelação|Cruzeiro do Sul|Três Marias|Planeta|Júpiter|Vênus|Mercúrio|Netuno|Urano|Plutão|Sistema Solar|Galáxia|Meteoro|Asteroide|Gravidade|Ecossistema|Cadeia alimentar|Fotossíntese|Polinização|Semente|Raiz|Folha|Flor|Árvore|Palmeira|Ipê|Baobá|Samambaia|Cacto|Bromélia|Orquídea|Vitória-régia|Girassol|Rosa|Margarida|Musgo|Cogumelo|Rio Amazonas|Pororoca|Amanhecer|Pôr do sol|Lua de sangue"},
+{id:"historia",e:[0,1,2,3,4,6,7,13,16,21,22,23,24,25,26,27,35,36,37,38,39,41,42,46,47,49,50,51,52,53,55,56,64,65,74,75,76,79,80,82,84,85,86,87,94,95,97,98,99,100,103,104,107],h:[10,11,18,30,32,34,44,48,57,58,59,60,61,62,67,68,69,70,72,73,77,88,91,92,93,101,102,105,106,108,109],name:"Acontecimentos históricos",w:"Descobrimento do Brasil|Independência do Brasil|Proclamação da República|Abolição da Escravatura|Lei Áurea|Inconfidência Mineira|Revolução Francesa|Revolução Industrial|Revolução Russa|Independência dos Estados Unidos|Guerra do Paraguai|Guerra de Canudos|Era Vargas|Ditadura Militar|Diretas Já|Plano Real|Pentacampeonato|Chegada da Família Real|Descoberta do ouro|Bandeirantes|Quilombo dos Palmares|Primeira Guerra Mundial|Segunda Guerra Mundial|Guerra Fria|Guerra do Vietnã|Guerra de Troia|Queda do Muro de Berlim|11 de Setembro|Ataque a Pearl Harbor|Dia D|Batalha de Waterloo|Queda da Bastilha|Queda de Constantinopla|Queda do Império Romano|Fundação de Roma|Alexandre, o Grande|Júlio César|Construção das Pirâmides|Muralha da China|Idade Média|Cruzadas|Peste Negra|Inquisição|Renascimento|Reforma Protestante|Invenção da imprensa|Grandes Navegações|Chegada de Colombo à América|Volta ao mundo de Magalhães|Descoberta do fogo|Invenção da roda|Idade da Pedra|Extinção dos dinossauros|Naufrágio do Titanic|Primeiro voo dos irmãos Wright|Chegada do homem à Lua|Corrida espacial|Sputnik|Yuri Gagarin|Acidente de Chernobyl|Crise de 1929|Revolução Cubana|Crise dos Mísseis|Assassinato de Kennedy|Beatlemania|Woodstock|Movimento hippie|Direitos civis|Apartheid|Independência da Índia|Revolução Chinesa|Queda da União Soviética|Criação da ONU|Lançamento do Euro|Invenção da lâmpada|Invenção do telefone|Invenção da internet|Primeiro computador|Descoberta da penicilina|Teoria da Evolução|Teoria da Relatividade|Gripe espanhola|Pandemia de COVID-19|Maracanazo|Copa de 1994|Copa de 2002|O 7 a 1|Olimpíadas do Rio 2016|Rio 92|Inauguração de Brasília|Chegada da TV ao Brasil|Revolta da Vacina|Revolta da Chibata|Semana de Arte Moderna|Egito Antigo|Grécia Antiga|Império Inca|Astecas|Maias|Vikings|Samurais|Rainha Vitória|Jogos Olímpicos da Antiguidade|Descoberta da América|Descoberta da gravidade|Marcha sobre Roma|Era do Rádio|Era do Gelo|Revolução Verde|Revolta dos Malês"}
+].map(function(t){return {id:t.id,name:t.name,words:t.w.split("|"),e:t.e,h:t.h,builtin:true};});
+
+
+/* ---------- Avatares ---------- */
+var MAXP=8;
+var AVN=["Gato","Cachorro","Panda","Raposa","Coruja","Sapo","Robô","Alien"];
+var SHIRT=["#3E63DD","#D6409F","#12A594","#D9480F","#8E4EC6","#2B9A66","#A15C07","#0E7490"];
+var AVS=[
+'<path d="M18 22 L19 5 L31 14 Z" fill="#F2A03D"/><path d="M46 22 L45 5 L33 14 Z" fill="#F2A03D"/><path d="M21 17 L21.5 10 L27 14 Z" fill="#F7B7C3"/><path d="M43 17 L42.5 10 L37 14 Z" fill="#F7B7C3"/><circle cx="32" cy="29" r="15" fill="#F2A03D"/><circle cx="26" cy="27" r="2.2" fill="#1B1A2E"/><circle cx="38" cy="27" r="2.2" fill="#1B1A2E"/><path d="M30 32 L34 32 L32 34.5 Z" fill="#E8758F"/><path d="M32 34.5 Q29 38 26 36 M32 34.5 Q35 38 38 36" stroke="#1B1A2E" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M20 31 L12 30 M20 34 L12 35 M44 31 L52 30 M44 34 L52 35" stroke="#1B1A2E" stroke-width="1" stroke-linecap="round"/>',
+'<ellipse cx="16" cy="29" rx="6" ry="12" fill="#7A4B2A" transform="rotate(12 16 29)"/><ellipse cx="48" cy="29" rx="6" ry="12" fill="#7A4B2A" transform="rotate(-12 48 29)"/><circle cx="32" cy="28" r="15" fill="#C9935F"/><ellipse cx="32" cy="34" rx="8" ry="6" fill="#F0D9BC"/><circle cx="26" cy="25" r="2.2" fill="#1B1A2E"/><circle cx="38" cy="25" r="2.2" fill="#1B1A2E"/><ellipse cx="32" cy="31.5" rx="3" ry="2.2" fill="#1B1A2E"/><path d="M32 33.5 V36 M28.5 37 Q32 40 35.5 37" stroke="#1B1A2E" stroke-width="1.2" fill="none" stroke-linecap="round"/>',
+'<circle cx="19" cy="15" r="6" fill="#23233A"/><circle cx="45" cy="15" r="6" fill="#23233A"/><circle cx="32" cy="28" r="15" fill="#FFFFFF" stroke="#23233A" stroke-width="1.5"/><ellipse cx="25.5" cy="27" rx="4" ry="5" fill="#23233A" transform="rotate(20 25.5 27)"/><ellipse cx="38.5" cy="27" rx="4" ry="5" fill="#23233A" transform="rotate(-20 38.5 27)"/><circle cx="26" cy="26.5" r="1.4" fill="#fff"/><circle cx="38" cy="26.5" r="1.4" fill="#fff"/><ellipse cx="32" cy="33" rx="2.8" ry="2" fill="#23233A"/><path d="M29 36.5 Q32 39 35 36.5" stroke="#23233A" stroke-width="1.2" fill="none" stroke-linecap="round"/>',
+'<path d="M17 24 L17 6 L30 15 Z" fill="#E8692B"/><path d="M47 24 L47 6 L34 15 Z" fill="#E8692B"/><path d="M17 12 L17 6 L22 9 Z" fill="#23233A"/><path d="M47 12 L47 6 L42 9 Z" fill="#23233A"/><circle cx="32" cy="29" r="15" fill="#E8692B"/><path d="M17 32 Q32 52 47 32 Q40 40 32 40 Q24 40 17 32 Z" fill="#FFF3E6"/><circle cx="26" cy="27" r="2.1" fill="#1B1A2E"/><circle cx="38" cy="27" r="2.1" fill="#1B1A2E"/><ellipse cx="32" cy="35" rx="2.6" ry="2" fill="#1B1A2E"/>',
+'<path d="M17 20 L19 6 L28 14 Z" fill="#7A5A3A"/><path d="M47 20 L45 6 L36 14 Z" fill="#7A5A3A"/><circle cx="32" cy="28" r="15" fill="#9A7650"/><circle cx="25" cy="26" r="7" fill="#FFF7E0"/><circle cx="39" cy="26" r="7" fill="#FFF7E0"/><circle cx="25" cy="26" r="3.2" fill="#1B1A2E"/><circle cx="39" cy="26" r="3.2" fill="#1B1A2E"/><circle cx="26" cy="25" r="1" fill="#fff"/><circle cx="40" cy="25" r="1" fill="#fff"/><path d="M29.5 32 L34.5 32 L32 37 Z" fill="#F2B632"/>',
+'<ellipse cx="32" cy="30" rx="16" ry="13" fill="#5DBB5A"/><circle cx="22" cy="17" r="7" fill="#5DBB5A"/><circle cx="42" cy="17" r="7" fill="#5DBB5A"/><circle cx="22" cy="17" r="4.5" fill="#fff"/><circle cx="42" cy="17" r="4.5" fill="#fff"/><circle cx="22.5" cy="17.5" r="2.2" fill="#1B1A2E"/><circle cx="41.5" cy="17.5" r="2.2" fill="#1B1A2E"/><path d="M21 33 Q32 41 43 33" stroke="#1B1A2E" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="29" cy="28" r="1" fill="#2E7D32"/><circle cx="35" cy="28" r="1" fill="#2E7D32"/>',
+'<line x1="32" y1="6" x2="32" y2="14" stroke="#7B8794" stroke-width="2"/><circle cx="32" cy="6" r="3" fill="#E5484D"/><rect x="17" y="14" width="30" height="26" rx="6" fill="#B8C4CE" stroke="#5B6770" stroke-width="1.5"/><rect x="22" y="21" width="8" height="7" rx="2" fill="#38BDF8"/><rect x="34" y="21" width="8" height="7" rx="2" fill="#38BDF8"/><rect x="24" y="32" width="16" height="4" rx="1.5" fill="#5B6770"/><path d="M27 32 V36 M32 32 V36 M37 32 V36" stroke="#B8C4CE" stroke-width="1"/><rect x="13" y="22" width="4" height="10" rx="2" fill="#7B8794"/><rect x="47" y="22" width="4" height="10" rx="2" fill="#7B8794"/>',
+'<line x1="26" y1="9" x2="22" y2="3" stroke="#7ED88A" stroke-width="2"/><circle cx="21.5" cy="2.5" r="2" fill="#7ED88A"/><line x1="38" y1="9" x2="42" y2="3" stroke="#7ED88A" stroke-width="2"/><circle cx="42.5" cy="2.5" r="2" fill="#7ED88A"/><ellipse cx="32" cy="26" rx="15" ry="18" fill="#7ED88A"/><ellipse cx="25" cy="27" rx="4.5" ry="6.5" fill="#1B1A2E" transform="rotate(-18 25 27)"/><ellipse cx="39" cy="27" rx="4.5" ry="6.5" fill="#1B1A2E" transform="rotate(18 39 27)"/><circle cx="23.5" cy="25" r="1.2" fill="#fff"/><circle cx="37.5" cy="25" r="1.2" fill="#fff"/><path d="M28 38 Q32 41 36 38" stroke="#1B1A2E" stroke-width="1.4" fill="none" stroke-linecap="round"/>'
+];
+function avSvg(i){
+  i=(i>=0&&i<MAXP)?i|0:0;
+  return '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M6 64 C6 49 19 43 32 43 C45 43 58 49 58 64 Z" fill="'+SHIRT[i]+'"/>'+AVS[i]+'</svg>';
+}
+
+/* ---------- Utilidades ---------- */
+var $=function(s,r){return (r||document).querySelector(s);};
+var root=$("#app");
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms);});}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+var store={
+  get:function(k,d){try{var v=localStorage.getItem("qse."+k);return v==null?d:JSON.parse(v);}catch(e){return d;}},
+  set:function(k,v){try{localStorage.setItem("qse."+k,JSON.stringify(v));}catch(e){}}
+};
+var toastT;
+function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("on");},2600);}
+/* Cada aba é um jogador: o id fica na sessão da aba, então recarregar mantém o lugar. */
+var UID=null;
+try{UID=sessionStorage.getItem("qse.uid");}catch(e){}
+if(!UID){UID=Math.random().toString(36).slice(2,10);try{sessionStorage.setItem("qse.uid",UID);}catch(e){}}
+var MYC=parseInt(UID.slice(0,2),36)%MAXP;
+var CODE_CH="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+function genCode(){var s="";for(var i=0;i<4;i++)s+=CODE_CH.charAt(Math.floor(Math.random()*CODE_CH.length));return s;}
+function plural(n,a,b){return n===1?a:b;}
+
+/* ---------- Estado ---------- */
+var saved=store.get("cfg",null)||{};
+var A={
+  screen:"home",host:false,R:sb?1:null,ch:null,code:"",peers:[],st:null,
+  aw:[],err:"",busy:"",conn:true,hostGone:false,hostSeen:false,lastSt:0,confirmLeave:false,confirm:"",
+  name:store.get("name",""),codeIn:"",edit:null,lastKey:"",lock:0,
+  my:store.get("themes",[]),
+  av:(function(){var v=store.get("av",-1);return (v>=0&&v<MAXP)?v:-1;})(),
+  cfg:{th:typeof saved.th==="string"?saved.th:"famosos-br",tm:[30,45,60].indexOf(+saved.tm)>=0?+saved.tm:45,lv:[1,2,3].indexOf(+saved.lv)>=0?+saved.lv:1}
+};
+var S=null;             // estado do jogo (somente anfitrião)
+var G=null;             // motor do anfitrião
+var CIRC=188.5;
+
+/* Dificuldade: 1 = fácil, 2 = normal (fácil + médio), 3 = difícil (tudo). Só vale para os temas prontos. */
+var LVN={1:"Fácil",2:"Normal",3:"Difícil"};
+function lvWords(t,lv){
+  if(!t.builtin||!t.e)return t.words.slice();
+  if(lv>=3)return t.words.slice();
+  var hard={},easy={};t.h.forEach(function(i){hard[i]=1;});t.e.forEach(function(i){easy[i]=1;});
+  return t.words.filter(function(w,i){return lv===1?!!easy[i]:!hard[i];});
+}
+function allThemes(){return BUILTIN.concat(A.my.map(function(t){return {id:t.id,name:t.name,words:t.words};}));}
+(function(){
+  var ids=allThemes().map(function(t){return t.id;});
+  if(A.cfg.th!=="crowd"&&ids.indexOf(A.cfg.th)<0)A.cfg.th=BUILTIN[0].id;
+})();
+function nick(){return (A.name||"").trim().slice(0,14)||"Jogador";}
+function clean(w){return String(w||"").replace(/\s+/g," ").trim().slice(0,40);}
+function themeName(id){
+  if(id==="crowd")return "Palavras da galera";
+  var t=allThemes().filter(function(x){return x.id===id;})[0];
+  return t?t.name:BUILTIN[0].name;
+}
+function crowdWords(){
+  if(!G)return [];
+  var seen={},out=[];
+  Object.keys(G.crowd).forEach(function(u){
+    G.crowd[u].forEach(function(w){var k=w.toLowerCase();if(!seen[k]&&out.length<100){seen[k]=1;out.push(w);}});
+  });
+  return out;
+}
+function buildPool(){
+  var id=A.cfg.th;
+  if(id==="crowd")return crowdWords();
+  var t=allThemes().filter(function(x){return x.id===id;})[0]||BUILTIN[0];
+  return lvWords(t,A.cfg.lv);
+}
+
+/* ---------- Canal em tempo real ---------- */
+function bsend(ev,payload){
+  if(!A.ch)return;
+  try{A.ch.send({type:"broadcast",event:ev,payload:payload});}catch(e){}
+}
+function readPeers(ch){
+  var st={},out=[];
+  try{st=ch.presenceState()||{};}catch(e){}
+  Object.keys(st).forEach(function(k){
+    var m=st[k]&&st[k][0];
+    if(m&&m.u)out.push({u:String(m.u),n:String(m.n||"Jogador").slice(0,14),c:m.c|0,role:m.role||"",av:(m.av>=0&&m.av<MAXP)?m.av|0:-1});
+  });
+  return out;
+}
+var connT;
+function setConn(c){
+  clearTimeout(connT);
+  if(c){
+    if(!A.conn){A.conn=true;if(!A.host&&A.screen==="game")bsend("hello",{u:UID});render();}
+  }else{
+    connT=setTimeout(function(){A.conn=false;render();},2000);
+  }
+}
+function onSt(ch,p){
+  if(ch!==A.ch||A.host||!p||typeof p!=="object")return;
+  A.st=p;A.hostSeen=true;A.lastSt=Date.now();
+  if(A.hostGone){A.hostGone=false;clearTimeout(A.gt);A.gt=null;}
+  render();
+}
+function onSync(ch){
+  if(ch!==A.ch)return;
+  A.peers=readPeers(ch);
+  if(A.host&&G){
+    clearTimeout(G.t3);
+    G.t3=setTimeout(function(){
+      if(!S)return;
+      if(S.v==="play"){clearTimeout(G.t4);G.t4=setTimeout(checkPresence,5000);}
+      pub({});
+    },80);
+    return;
+  }
+  if(A.hostSeen){
+    var hasHost=A.peers.some(function(p){return p.role==="host";});
+    if(hasHost){clearTimeout(A.gt);A.gt=null;}
+    else if(!A.gt&&!A.hostGone){A.gt=setTimeout(function(){A.gt=null;A.hostGone=true;render();},4500);}
+  }
+  render();
+}
+function onAct(ch,a){if(ch===A.ch&&A.host&&S)handleRemote(a);}
+function onHello(ch){if(ch===A.ch&&A.host&&A.st)bsend("st",A.st);}
+function onAv(ch,p){
+  if(ch!==A.ch||!A.host||!G||!p||!p.u)return;
+  setAvatar(String(p.u),p.av);
+}
+function onWords(ch,p){
+  if(ch!==A.ch||!A.host||!G||!p||!p.u||!Array.isArray(p.words))return;
+  var seen={},out=[];
+  p.words.slice(0,8).forEach(function(w){w=clean(w);var k=w.toLowerCase();if(w&&!seen[k]){seen[k]=1;out.push(w);}});
+  G.crowd[String(p.u)]=out;
+  if(S)pub({});
+}
+function openChannel(code,role){
+  return new Promise(function(resolve,reject){
+    var ch=sb.channel("qs-"+code.toLowerCase(),{config:{broadcast:{self:false},presence:{key:UID}}});
+    A.ch=ch;
+    ch.on("broadcast",{event:"st"},function(m){onSt(ch,m.payload);});
+    ch.on("broadcast",{event:"act"},function(m){onAct(ch,m.payload);});
+    ch.on("broadcast",{event:"hello"},function(){onHello(ch);});
+    ch.on("broadcast",{event:"aw"},function(m){onWords(ch,m.payload);});
+    ch.on("broadcast",{event:"av"},function(m){onAv(ch,m.payload);});
+    ch.on("presence",{event:"sync"},function(){onSync(ch);});
+    var done=false,to=setTimeout(function(){if(!done){done=true;reject({code:"TIMED_OUT"});}},9000);
+    ch.subscribe(function(status){
+      if(status==="SUBSCRIBED"){
+        Promise.resolve(ch.track({u:UID,n:nick(),c:MYC,role:role,av:A.av})).then(function(){
+          if(!done){done=true;clearTimeout(to);resolve(ch);}
+          setConn(true);
+        },function(){if(!done){done=true;clearTimeout(to);reject({code:"TRACK"});}});
+      }else if(status==="CHANNEL_ERROR"||status==="TIMED_OUT"||status==="CLOSED"){
+        if(!done){done=true;clearTimeout(to);reject({code:status});}
+        else setConn(false);
+      }
+    });
+  });
+}
+async function dropChannel(){
+  var ch=A.ch;A.ch=null;
+  if(ch&&sb){try{await sb.removeChannel(ch);}catch(e){}}
+}
+
+/* ---------- Motor do anfitrião ---------- */
+function newState(){return {v:"lobby",hu:UID,g:"",sub:"",k:1,rd:0,tl:0,pl:[],cfg:{th:"",tm:45},sk:[],rr:[],lf:-1,lm:"",cw:0};}
+function initHost(){
+  G={order:[],known:{},sc:{},av:{},pref:{},pool:[],pi:0,seen:{},crowd:{},w:{},inr:{},done:{},fin:[],n:0,rd:0,end:0,t1:null,t3:null,t4:null};
+  S=newState();
+  S.cfg={th:themeName(A.cfg.th),tm:A.cfg.tm,lv:A.cfg.lv};
+  pub({});
+}
+function clearTimers(){if(!G)return;clearInterval(G.t1);clearTimeout(G.t3);clearTimeout(G.t4);}
+function playersNow(){
+  var seen={},list=[];
+  A.peers.forEach(function(p){if(!seen[p.u]){seen[p.u]=1;list.push({u:p.u,n:p.n,c:p.c,av:p.av});}});
+  if(!seen[UID])list.unshift({u:UID,n:nick(),c:MYC,av:A.av});
+  list.sort(function(a,b){var ia=G.order.indexOf(a.u),ib=G.order.indexOf(b.u);if(ia<0)ia=999;if(ib<0)ib=999;return ia-ib;});
+  return list.slice(0,MAXP);
+}
+function presentList(){return playersNow().map(function(p){return p.u;});}
+function nameOf(u){return G.known[u]?G.known[u].n:"alguém";}
+function buildPl(){
+  var now=playersNow(),on={};
+  now.forEach(function(p){
+    on[p.u]=1;if(G.order.indexOf(p.u)<0)G.order.push(p.u);
+    G.known[p.u]={n:p.n,c:p.c};
+    if(G.pref[p.u]===undefined)G.pref[p.u]=p.av;
+  });
+  var used={};
+  G.order.forEach(function(u){
+    if(!on[u])return;
+    var a=G.pref[u];
+    if(!(a>=0&&a<MAXP)||used[a]){a=-1;for(var i=0;i<MAXP;i++){if(!used[i]){a=i;break;}}}
+    used[a]=1;G.av[u]=a;G.pref[u]=a;
+  });
+  var list=G.order.filter(function(u){return on[u]||G.sc[u]>0||(G.inr[u]&&S&&S.v==="play");});
+  while(list.length>MAXP){
+    var idx=-1;
+    for(var i=list.length-1;i>=0;i--){if(!on[list[i]]){idx=i;break;}}
+    if(idx<0)break;
+    list.splice(idx,1);
+  }
+  return list.map(function(u){
+    return {u:u,n:G.known[u].n,a:G.av[u]===undefined?-1:G.av[u],s:G.sc[u]||0,o:on[u]?1:0,w:G.w[u]||"",i:G.inr[u]?1:0,d:G.done[u]?1:0,r:G.fin.indexOf(u)+1};
+  });
+}
+function pub(patch){
+  Object.assign(S,patch);
+  S.pl=buildPl();S.cw=crowdWords().length;
+  A.st=JSON.parse(JSON.stringify(S));
+  bsend("st",A.st);
+  render();
+}
+function setAvatar(u,idx){
+  idx=idx|0;
+  if(idx<0||idx>=MAXP||!G||!S)return;
+  var pr=presentList();
+  var taken=pr.some(function(v){return v!==u&&G.av[v]===idx;});
+  if(taken)return;
+  G.pref[u]=idx;pub({});
+}
+function pickWord(){
+  if(G.pi>=G.pool.length){G.pool=shuffle(G.pool);G.pi=0;}
+  return G.pool[G.pi++];
+}
+function activeList(){return presentList().filter(function(u){return G.inr[u]&&!G.done[u];});}
+function nextActive(from){
+  var act=activeList();if(!act.length)return "";
+  var n=G.order.length,oi=G.order.indexOf(from);
+  for(var i=1;i<=n;i++){var u=G.order[(oi+i+n)%n];if(act.indexOf(u)>=0)return u;}
+  return act[0];
+}
+function startGame(){
+  var pool=buildPool();
+  if(presentList().length<2)return toast("Precisa de pelo menos 2 jogadores.");
+  if(pool.length<8)return toast("Esse tema precisa de pelo menos 8 palavras.");
+  clearTimers();
+  G.pool=shuffle(pool);G.pi=0;G.sc={};G.rd=0;
+  try{if(navigator.wakeLock)navigator.wakeLock.request("screen").catch(function(){});}catch(e){}
+  S.cfg={th:themeName(A.cfg.th),tm:A.cfg.tm,lv:A.cfg.lv};
+  startRound();
+}
+function startRound(){
+  clearTimers();
+  var pr=presentList();
+  if(pr.length<2)return toast("Precisa de pelo menos 2 jogadores.");
+  G.rd++;G.inr={};G.done={};G.fin=[];G.w={};G.n=pr.length;
+  pr.forEach(function(u){G.inr[u]=1;G.w[u]=pickWord();});
+  var first=pr[(G.rd-1)%pr.length];
+  pub({v:"play",rd:G.rd,g:first,sub:"ask",tl:S.cfg.tm,sk:[],rr:[],lf:-1,k:S.k+1,lm:"Rodada "+G.rd+" começou. Vez de "+nameOf(first)+"."});
+  startTimer();
+}
+function startTimer(){
+  clearInterval(G.t1);
+  G.end=Date.now()+S.cfg.tm*1000;
+  G.t1=setInterval(function(){
+    if(!S||S.v!=="play"||S.sub!=="ask"){clearInterval(G.t1);return;}
+    var left=Math.max(0,Math.ceil((G.end-Date.now())/1000));
+    if(left<=0){clearInterval(G.t1);pub({sub:"time",tl:0,sk:[],k:S.k+1,lf:-1,lm:"O tempo de "+nameOf(S.g)+" acabou."});return;}
+    if(left!==S.tl)pub({tl:left});
+  },250);
+}
+function nextTurn(msg,lf){
+  var nx=nextActive(S.g);
+  if(!nx||activeList().length<=1)return endRound(msg);
+  pub({g:nx,sub:"ask",tl:S.cfg.tm,sk:[],k:S.k+1,lf:lf,lm:(msg?msg+" ":"")+"Agora é a vez de "+nameOf(nx)+"."});
+  startTimer();
+}
+function endRound(msg){
+  clearTimers();
+  var rr=[],n=G.n;
+  G.fin.forEach(function(u,i){rr.push([u,nameOf(u),Math.max(n-i,1),i+1]);});
+  Object.keys(G.inr).forEach(function(u){if(!G.done[u])rr.push([u,nameOf(u),0,0]);});
+  pub({v:"round",sub:"",g:"",tl:0,sk:[],rr:rr,k:S.k+1,lf:-1,lm:msg||""});
+}
+function doAsked(){
+  if(S.v!=="play"||S.sub==="guess")return;
+  nextTurn(nameOf(S.g)+" fez a pergunta.",-1);
+}
+function doGuess(){
+  if(S.v!=="play"||S.sub==="guess")return;
+  clearInterval(G.t1);
+  pub({sub:"guess",sk:[],k:S.k+1,lf:-1,lm:nameOf(S.g)+" vai dar um palpite!"});
+}
+function doHit(){
+  if(S.v!=="play"||S.sub!=="guess")return;
+  var g=S.g;G.fin.push(g);G.done[g]=1;
+  var rank=G.fin.length,pts=Math.max(G.n-rank+1,1);
+  G.sc[g]=(G.sc[g]||0)+pts;
+  nextTurn(nameOf(g)+" acertou! "+rank+"º lugar, +"+pts+" "+plural(pts,"ponto","pontos")+".",1);
+}
+function doMiss(){
+  if(S.v!=="play"||S.sub!=="guess")return;
+  nextTurn(nameOf(S.g)+" errou o palpite.",0);
+}
+function doSkip(u){
+  if(S.v!=="play"||S.sub!=="time"||u===S.g)return;
+  var sk=S.sk.slice();if(sk.indexOf(u)<0)sk.push(u);
+  var others=presentList().filter(function(x){return x!==S.g;}).length;
+  var need=Math.floor(others/2)+1;
+  if(sk.length>=need)return nextTurn("A vez de "+nameOf(S.g)+" foi pulada.",0);
+  pub({sk:sk});
+}
+function checkPresence(){
+  if(!S||S.v!=="play")return;
+  if(activeList().length<=1)return endRound("Ficou gente de menos na rodada.");
+  if(presentList().indexOf(S.g)<0)nextTurn(nameOf(S.g)+" saiu da sala.",0);
+}
+function finishNow(){clearTimers();A.confirm="";pub({v:"end",sub:"",g:"",k:S.k+1,lm:"",lf:-1,rr:[]});}
+function playAgain(){
+  clearTimers();G.sc={};G.rd=0;G.w={};G.inr={};G.done={};G.fin=[];
+  pub({v:"lobby",rd:0,g:"",sub:"",k:S.k+1,lm:"",lf:-1,rr:[],sk:[]});
+}
+function handleRemote(a){
+  if(!S||!a||typeof a!=="object"||a.k!==S.k||!a.x)return;
+  if(G.seen[a.x])return;G.seen[a.x]=1;
+  var u=String(a.u||"");
+  if(a.t==="asked"){if(u===S.g)doAsked();}
+  else if(a.t==="guess"){if(u===S.g)doGuess();}
+  else if(a.t==="hit"){if(u!==S.g)doHit();}
+  else if(a.t==="miss"){if(u!==S.g)doMiss();}
+  else if(a.t==="skip"){doSkip(u);}
+}
+function sendAct(t){
+  if(!A.st)return;
+  bsend("act",{t:t,k:A.st.k,x:Date.now()+"-"+Math.random().toString(36).slice(2,7),u:UID});
+}
+function shareWords(){
+  if(A.host){if(G){G.crowd[UID]=A.aw.slice();if(S)pub({});}}
+  else bsend("aw",{u:UID,words:A.aw.slice()});
+}
+
+/* ---------- Salas ---------- */
+function joinErr(e){
+  var c=e&&e.code;
+  if(c==="TIMED_OUT")return "A conexão demorou demais. Confira a internet e tente de novo.";
+  return "Não foi possível conectar à sala. Tente de novo.";
+}
+function fail(m){A.err=m;A.busy="";render();}
+function startBeats(){
+  clearInterval(A.hb);
+  A.hb=setInterval(function(){
+    if(A.host){if(A.st)bsend("st",A.st);}
+    else if(A.hostSeen&&!A.hostGone&&Date.now()-A.lastSt>14000){A.hostGone=true;render();}
+  },4000);
+}
+async function createRoom(){
+  if(!sb)return;
+  A.err="";A.busy="Criando a sala…";A.st=null;render();
+  for(var i=0;i<4;i++){
+    var code=genCode(),ch;
+    try{ch=await openChannel(code,"host");}
+    catch(e){await dropChannel();return fail(joinErr(e));}
+    await sleep(900);
+    var other=readPeers(ch).filter(function(p){return p.role==="host"&&p.u!==UID;}).length;
+    if(other){await dropChannel();continue;}
+    A.code=code;A.host=true;A.peers=readPeers(ch);A.aw=[];A.hostSeen=true;A.lastSt=Date.now();A.hostGone=false;
+    A.screen="game";A.busy="";
+    try{location.hash="sala-"+code;}catch(e){}
+    initHost();startBeats();return;
+  }
+  fail("Não consegui criar a sala. Tente de novo.");
+}
+async function joinRoom(){
+  if(!sb)return;
+  var code=(A.codeIn||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+  if(code.length!==4)return fail("Digite o código de 4 caracteres.");
+  A.err="";A.busy="Entrando na sala…";A.st=null;A.hostSeen=false;render();
+  var ch;
+  try{ch=await openChannel(code,"");}
+  catch(e){await dropChannel();return fail(joinErr(e));}
+  var t0=Date.now();
+  while(Date.now()-t0<5500&&!A.st){
+    bsend("hello",{u:UID});
+    await sleep(700);
+  }
+  if(!A.st||ch!==A.ch){await dropChannel();return fail("Sala não encontrada. Confira o código.");}
+  var pl=A.st.pl||[];
+  var mine=pl.some(function(p){return p.u===UID;});
+  if(!mine&&pl.filter(function(p){return p.o;}).length>=MAXP){
+    await dropChannel();A.st=null;return fail("Sala cheia: o máximo é "+MAXP+" jogadores.");
+  }
+  A.code=code;A.host=false;A.peers=readPeers(ch);A.aw=[];A.hostSeen=true;A.lastSt=Date.now();A.hostGone=false;
+  A.screen="game";A.busy="";
+  try{location.hash="sala-"+code;}catch(e){}
+  startBeats();render();
+}
+async function leave(){
+  clearTimers();clearTimeout(connT);clearTimeout(A.gt);A.gt=null;clearInterval(A.hb);
+  await dropChannel();
+  try{location.hash="";}catch(e){}
+  A.screen="home";A.host=false;A.code="";A.peers=[];A.st=null;A.aw=[];A.conn=true;A.hostGone=false;A.hostSeen=false;A.confirmLeave=false;A.confirm="";A.err="";A.busy="";
+  S=null;G=null;render();
+}
+
+/* ---------- Ações da interface ---------- */
+function persistCfg(){store.set("cfg",A.cfg);}
+function cfgChanged(){
+  persistCfg();
+  if(A.host&&S&&S.v==="lobby")pub({cfg:{th:themeName(A.cfg.th),tm:A.cfg.tm,lv:A.cfg.lv}});else render();
+}
+function pickAvatar(i){
+  i=i|0;if(i<0||i>=MAXP)return;
+  A.av=i;store.set("av",i);
+  if(A.host){setAvatar(UID,i);}
+  else bsend("av",{u:UID,av:i});
+}
+function addWord(){
+  var el=$("#aw");if(!el)return;var w=clean(el.value);if(!w)return;
+  if(A.aw.length>=8)return toast("Limite de 8 palavras por pessoa.");
+  if(A.aw.some(function(x){return x.toLowerCase()===w.toLowerCase();})){el.value="";return;}
+  A.aw.push(w);el.value="";
+  shareWords();render();
+  var n=$("#aw");if(n)n.focus();
+}
+function parseWords(t){
+  var seen={},out=[];
+  String(t||"").split(/[\n;,]+/).forEach(function(x){x=clean(x);var k=x.toLowerCase();if(x&&!seen[k]&&out.length<300){seen[k]=1;out.push(x);}});
+  return out;
+}
+function saveTheme(){
+  var e=A.edit,name=clean(e.name).slice(0,28),words=parseWords(e.text);
+  if(!name)return fail("Dê um nome ao tema.");
+  if(words.length<8)return fail("Adicione pelo menos 8 palavras (uma por linha).");
+  if(e.id){
+    A.my=A.my.map(function(t){return t.id===e.id?{id:t.id,name:name,words:words}:t;});
+  }else{
+    var id="c-"+Math.random().toString(36).slice(2,8);
+    A.my.push({id:id,name:name,words:words});A.cfg.th=id;persistCfg();
+  }
+  store.set("themes",A.my);A.edit=null;A.err="";A.screen="themes";render();
+}
+function deleteTheme(){
+  var id=A.edit&&A.edit.id;if(!id)return;
+  A.my=A.my.filter(function(t){return t.id!==id;});
+  if(A.cfg.th===id){A.cfg.th=BUILTIN[0].id;persistCfg();}
+  store.set("themes",A.my);A.edit=null;A.err="";A.screen="themes";render();
+}
+async function copyText(txt,msg){
+  try{await navigator.clipboard.writeText(txt);toast(msg);}
+  catch(e){toast(txt);}
+}
+function roomLink(){return location.href.split("#")[0]+"#sala-"+A.code;}
+function act(a,el){
+  var d=el?el.dataset:{};
+  if(a==="asked"||a==="guess"||a==="hit"||a==="miss"||a==="skip"){
+    if(A.lock>Date.now())return;A.lock=Date.now()+300;
+  }
+  A.err=a==="saveth"?A.err:"";
+  switch(a){
+    case "create":return createRoom();
+    case "join":return joinRoom();
+    case "themes":A.screen="themes";return render();
+    case "home":A.screen="home";return render();
+    case "newth":A.edit={id:null,name:"",text:""};A.screen="edit";return render();
+    case "editth":var t=A.my.filter(function(x){return x.id===d.id;})[0];if(!t)return;A.edit={id:t.id,name:t.name,text:t.words.join("\n")};A.screen="edit";return render();
+    case "saveth":return saveTheme();
+    case "delth":return deleteTheme();
+    case "cancelth":A.edit=null;A.screen="themes";return render();
+    case "leave1":A.confirmLeave=true;return render();
+    case "stay":A.confirmLeave=false;return render();
+    case "leave":return leave();
+    case "copy":return copyText(A.code,"Código copiado");
+    case "copylink":return copyText(roomLink(),"Link da sala copiado");
+    case "th":A.cfg.th=d.id;return cfgChanged();
+    case "lv":A.cfg.lv=+d.v;return cfgChanged();
+    case "time":A.cfg.tm=+d.v;return cfgChanged();
+    case "av":return pickAvatar(+d.i);
+    case "addw":return addWord();
+    case "rmw":A.aw.splice(+d.i,1);shareWords();return render();
+    case "go":return startGame();
+    case "asked":if(A.host){if(S.g===UID)doAsked();}else sendAct("asked");return;
+    case "guess":if(A.host){if(S.g===UID)doGuess();}else sendAct("guess");return;
+    case "hit":if(A.host){if(S.g!==UID)doHit();}else sendAct("hit");return;
+    case "miss":if(A.host){if(S.g!==UID)doMiss();}else sendAct("miss");return;
+    case "skip":if(A.host)doSkip(UID);else sendAct("skip");return;
+    case "round1":A.confirm="round";return render();
+    case "finish1":A.confirm="game";return render();
+    case "keep":A.confirm="";return render();
+    case "endround":A.confirm="";return endRound("Rodada encerrada pelo anfitrião.");
+    case "nextround":return startRound();
+    case "finish":return finishNow();
+    case "again":return playAgain();
+  }
+}
+root.addEventListener("click",function(e){
+  var b=e.target.closest("[data-a]");if(!b||b.disabled)return;
+  act(b.dataset.a,b);
+});
+root.addEventListener("input",function(e){
+  var t=e.target;
+  if(t.id==="nm"){A.name=t.value;store.set("name",t.value);}
+  else if(t.id==="cd"){t.value=t.value.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,4);A.codeIn=t.value;}
+  else if(t.id==="en"&&A.edit){A.edit.name=t.value;}
+  else if(t.id==="ew"&&A.edit){
+    A.edit.text=t.value;
+    var wc=$("#wc"),n=parseWords(t.value).length;
+    if(wc)wc.textContent=n+" "+plural(n,"palavra","palavras")+" (mínimo 8, máximo 300)";
+  }
+});
+root.addEventListener("keydown",function(e){
+  if(e.key!=="Enter")return;
+  var id=e.target.id;
+  if(id==="aw"){e.preventDefault();addWord();}
+  else if(id==="cd"){e.preventDefault();joinRoom();}
+});
+
+/* ---------- Telas ---------- */
+function vHome(){
+  var dis=A.R?"":" disabled";
+  var note=!A.R?'<p class="note">Não consegui carregar o serviço de salas. Confira a internet e recarregue a página.</p>':"";
+  return '<section class="hero"><div class="deck" aria-hidden="true"><div class="c2"></div><div class="c1"><small>Eu sou…</small><b>???</b></div></div>'
+    +'<h1>Quem Sou Eu</h1><p class="lead">Todo mundo vê a sua palavra, menos você. Pergunte, descubra quem você é e chegue antes dos amigos.</p></section>'
+    +'<div class="panel"><div><label for="nm">Seu apelido</label></div>'
+    +'<input type="text" id="nm" maxlength="14" autocomplete="nickname" placeholder="Como os amigos te chamam?" value="'+esc(A.name)+'">'
+    +'<button class="btn" data-a="create"'+dis+'>Criar sala</button>'
+    +'<div class="join"><input type="text" id="cd" class="code-in" maxlength="4" inputmode="text" autocapitalize="characters" autocomplete="off" aria-label="Código da sala" placeholder="CÓDIGO" value="'+esc(A.codeIn)+'"><button class="btn ghost" data-a="join"'+dis+'>Entrar</button></div>'
+    +(A.busy?'<p class="muted" role="status">'+esc(A.busy)+'</p>':"")
+    +(A.err?'<p class="err" role="alert">'+esc(A.err)+'</p>':"")
+    +note+'</div>'
+    +'<button class="btn link" data-a="themes">Meus temas e palavras ('+A.my.length+')</button>'
+    +'<details class="how"><summary>Como funciona</summary><ol>'
+    +'<li>Todos sentam na mesa e cada um recebe uma palavra do mesmo tema. Você vê a dos outros, mas não a sua.</li>'
+    +'<li>Na sua vez, você tem alguns segundos para fazer uma pergunta em voz alta. Os outros respondem sim ou não. Depois toque em Perguntei.</li>'
+    +'<li>Se achar que sabe quem você é, toque em Dar palpite. Os outros dizem se acertou.</li>'
+    +'<li>Quem acerta primeiro ganha mais pontos, o segundo um pouco menos, e assim por diante.</li>'
+    +'<li>A rodada acaba quando só sobra uma pessoa sem acertar. Depois começa outra, até o dono da sala finalizar.</li></ol></details>';
+}
+function vThemes(){
+  var rows=A.my.length?'<ul class="plist">'+A.my.map(function(t){
+    return '<li><span class="nm">'+esc(t.name)+' <span class="muted">· '+t.words.length+' '+plural(t.words.length,"palavra","palavras")+'</span></span><button class="btn sm ghost" data-a="editth" data-id="'+esc(t.id)+'">Editar</button></li>';
+  }).join("")+'</ul>':'<p class="muted">Você ainda não criou temas. Crie um com as palavras do seu grupo, da sua turma ou do seu trabalho.</p>';
+  return '<div class="top"><button class="btn sm ghost" data-a="home">Voltar</button></div><h2>Meus temas</h2>'
+    +'<div class="panel">'+rows+'<button class="btn" data-a="newth">Novo tema</button>'
+    +'<p class="note">Os temas ficam salvos neste navegador. Em uma sala online, vale o banco de palavras de quem criou a sala. Quem entra pode sugerir palavras direto no lobby.</p></div>';
+}
+function vEdit(){
+  var e=A.edit||{id:null,name:"",text:""};
+  var n=parseWords(e.text).length;
+  return '<div class="top"><button class="btn sm ghost" data-a="cancelth">Cancelar</button></div><h2>'+(e.id?"Editar tema":"Novo tema")+'</h2>'
+    +'<div class="panel"><div><label for="en">Nome do tema</label></div>'
+    +'<input type="text" id="en" maxlength="28" placeholder="Ex.: Nossa turma da faculdade" value="'+esc(e.name)+'">'
+    +'<div><label for="ew">Palavras</label></div>'
+    +'<textarea id="ew" rows="10" placeholder="Uma palavra ou expressão por linha&#10;Também aceita separar por vírgula">'+esc(e.text)+'</textarea>'
+    +'<p class="muted" id="wc">'+(n?n+" "+plural(n,"palavra","palavras")+" (mínimo 8, máximo 300)":"Mínimo de 8 palavras, até 300.")+'</p>'
+    +(A.err?'<p class="err" role="alert">'+esc(A.err)+'</p>':"")
+    +'<button class="btn" data-a="saveth">Salvar tema</button>'
+    +(e.id?'<button class="btn ghost" data-a="delth">Excluir tema</button>':"")+'</div>';
+}
+function vTop(){
+  var left='<span class="pill">Sala <b>'+esc(A.code)+'</b></span>';
+  var right=A.confirmLeave?'<span class="row"><button class="btn sm" data-a="leave">Sair agora</button><button class="btn sm ghost" data-a="stay">Ficar</button></span>':'<button class="btn sm ghost" data-a="leave1">Sair</button>';
+  var ban="";
+  if(A.hostGone)ban='<div class="banner bad">O anfitrião saiu da sala. Toque em Sair para voltar ao início.</div>';
+  else if(!A.conn)ban='<div class="banner">Reconectando à sala…</div>';
+  return '<div class="top">'+left+right+'</div>'+ban;
+}
+function pname(S2,u){var p=(S2.pl||[]).filter(function(x){return x.u===u;})[0];return p?p.n:"alguém";}
+function mini(a){return '<span class="mini">'+avSvg(a)+'</span>';}
+function vPlayers(S2){
+  var rows=(S2.pl||[]).map(function(p){
+    var tags=(p.u===UID?'<span class="tag">Você</span>':"")+(p.u===S2.hu?'<span class="tag">Anfitrião</span>':"");
+    return '<li class="'+(p.o?"":"off")+'">'+mini(p.a)+'<span class="nm">'+esc(p.n)+'</span>'+tags+'</li>';
+  }).join("");
+  return '<div class="panel"><h3>Jogadores ('+(S2.pl||[]).length+' de '+MAXP+')</h3>'+(rows?'<ul class="plist">'+rows+'</ul>':'<p class="muted">Aguardando jogadores…</p>')+'</div>';
+}
+function vAvatars(S2){
+  var mine=(S2.pl||[]).filter(function(p){return p.u===UID;})[0];
+  var cur=mine?mine.a:-1;
+  var takenBy={};(S2.pl||[]).forEach(function(p){if(p.o&&p.a>=0)takenBy[p.a]=p.u;});
+  var btns=AVN.map(function(n,i){
+    var off=takenBy[i]!==undefined&&takenBy[i]!==UID;
+    return '<button class="avbtn'+(cur===i?" on":"")+'" data-a="av" data-i="'+i+'" aria-pressed="'+(cur===i)+'"'+(off?" disabled":"")+'>'+avSvg(i)+'<span>'+n+'</span></button>';
+  }).join("");
+  return '<div class="panel"><h3>Seu avatar</h3><div class="avpick">'+btns+'</div></div>';
+}
+function vCrowd(){
+  var chips=A.aw.map(function(w,i){return '<button class="chip x" data-a="rmw" data-i="'+i+'" aria-label="Remover '+esc(w)+'">'+esc(w)+' ✕</button>';}).join("");
+  return '<div class="panel"><h3>Sugira palavras para a sala</h3><p class="muted">Até 8 por pessoa. O anfitrião pode usar o tema Palavras da galera.</p>'
+    +'<div class="join"><input type="text" id="aw" maxlength="40" autocomplete="off" placeholder="Ex.: o cachorro da Camila"><button class="btn ghost" data-a="addw">Adicionar</button></div>'
+    +(chips?'<div class="chips">'+chips+'</div>':"")+'</div>';
+}
+function vSettings(S2){
+  if(!A.host){
+    var c=S2.cfg||{};
+    return '<div class="panel"><h3>Configuração da partida</h3><p><b>Tema:</b> '+esc(c.th||"")+'</p>'
+      +'<p><b>Dificuldade:</b> '+(LVN[c.lv]||"Fácil")+'</p>'
+      +'<p><b>Tempo para perguntar:</b> '+(c.tm||45)+' segundos</p></div>';
+  }
+  var T=allThemes();
+  function on(id){return A.cfg.th===id;}
+  var chips=T.map(function(t){return '<button class="chip'+(on(t.id)?" on":"")+'" data-a="th" data-id="'+esc(t.id)+'" aria-pressed="'+on(t.id)+'">'+esc(t.name)+'<small>'+lvWords(t,A.cfg.lv).length+'</small></button>';}).join("");
+  chips+='<button class="chip'+(on("crowd")?" on":"")+'" data-a="th" data-id="crowd" aria-pressed="'+on("crowd")+'">Palavras da galera<small>'+(S2.cw||0)+'</small></button>';
+  var times=[30,45,60].map(function(v){return '<button class="chip'+(A.cfg.tm===v?" on":"")+'" data-a="time" data-v="'+v+'" aria-pressed="'+(A.cfg.tm===v)+'">'+(v===60?"1 min":v+"s")+'</button>';}).join("");
+  var lvs=[1,2,3].map(function(v){return '<button class="chip'+(A.cfg.lv===v?" on":"")+'" data-a="lv" data-v="'+v+'" aria-pressed="'+(A.cfg.lv===v)+'">'+LVN[v]+'</button>';}).join("");
+  return '<div class="panel"><h3>Tema da partida</h3><p class="muted">Todos jogam com o mesmo tema.</p><div class="chips">'+chips+'</div>'
+    +'<p class="muted"><button class="btn link" style="display:inline;min-height:0;padding:0" data-a="themes">Criar tema próprio</button></p>'
+    +'<h3>Dificuldade</h3><div class="seg">'+lvs+'</div><p class="muted">'+({1:"Só as palavras mais conhecidas.",2:"As conhecidas e as medianas.",3:"Tudo, inclusive as mais difíceis."})[A.cfg.lv]+' Vale para os temas prontos.</p>'
+    +'<h3>Tempo para perguntar</h3><div class="seg">'+times+'</div></div>';
+}
+function vLobby(S2){
+  var head='<div class="panel"><div class="codebox"><div><span class="lbl">Código da sala</span><b>'+esc(A.code)+'</b></div><span class="row"><button class="btn ghost" data-a="copylink">Copiar link</button><button class="btn ghost" data-a="copy">Copiar código</button></span></div><p class="muted">Mande o link para os amigos, ou peça para abrirem o site e digitarem o código. '+(A.host?"Mantenha esta aba aberta durante o jogo.":"")+'</p></div>';
+  var left=vPlayers(S2)+vAvatars(S2)+vCrowd();
+  var n=(S2.pl||[]).filter(function(p){return p.o;}).length;
+  var wordsN=A.host?buildPool().length:0;
+  var can=A.host&&n>=2&&wordsN>=8;
+  var go=A.host?'<button class="btn xl" data-a="go"'+(can?"":" disabled")+'>Começar o jogo</button>'+(!can?'<p class="muted center">'+(n<2?"Falta gente: são necessários 2 jogadores.":"Esse tema precisa de pelo menos 8 palavras.")+'</p>':"")
+    :'<div class="panel center"><p class="muted">Aguardando o anfitrião começar o jogo…</p></div>';
+  return head+'<div class="grid2"><div style="display:flex;flex-direction:column;gap:16px;min-width:0">'+left+'</div>'+vSettings(S2)+'</div>'+go;
+}
+function wsize(w){var n=w.length;return n<=8?"w1":n<=14?"w2":n<=22?"w3":"w4";}
+function seatHtml(p,top,S2,reveal){
+  var me=p.u===UID,turn=S2.v==="play"&&S2.g===p.u;
+  var card;
+  if(!p.i&&(S2.v==="play"||S2.v==="round")){card='<div class="wcard wait"><span>Entra na próxima rodada</span></div>';}
+  else if(reveal||!me||p.d){card='<div class="wcard '+wsize(p.w||"")+(p.d?" done":"")+'"><span>'+esc(p.w||"")+'</span></div>';}
+  else{card='<div class="wcard q"><span>?</span></div>';}
+  var info='<div class="info"><b>'+esc(p.n)+(me?" (você)":"")+'</b><small>'+p.s+' '+plural(p.s,"ponto","pontos")+'</small></div>';
+  var face='<div class="avw"><div class="face">'+avSvg(p.a)+'</div>'+(p.d&&p.r?'<span class="medal">'+p.r+'º</span>':"")+'</div>';
+  return '<div class="seat'+(turn?" turn":"")+(p.o?"":" off")+(me?" me":"")+'">'+(top?info+face+card:card+face+info)+'</div>';
+}
+function vTable(S2,reveal){
+  var pl=S2.pl||[],half=Math.ceil(pl.length/2),top=pl.slice(0,half),bot=pl.slice(half);
+  return '<div class="room"><div class="seats">'+top.map(function(p){return seatHtml(p,true,S2,reveal);}).join("")+'</div>'
+    +'<div class="table"><small>Tema</small><b>'+esc((S2.cfg&&S2.cfg.th)||"")+'</b><span>Rodada '+S2.rd+'</span></div>'
+    +'<div class="seats">'+bot.map(function(p){return seatHtml(p,false,S2,reveal);}).join("")+'</div></div>';
+}
+function timerHtml(){return '<div class="timer" aria-label="Tempo restante"><svg viewBox="0 0 72 72" aria-hidden="true"><circle class="track" cx="36" cy="36" r="30"/><circle id="ring" class="prog" cx="36" cy="36" r="30" stroke-dasharray="188.5" stroke-dashoffset="0" transform="rotate(-90 36 36)"/></svg><span id="tm">0</span></div>';}
+function hostBox(inRound){
+  if(!A.host)return "";
+  if(A.confirm==="round")return '<div class="panel"><p><b>Encerrar esta rodada agora?</b></p><div class="acts one"><button class="btn" data-a="endround">Sim, encerrar</button><button class="btn ghost" data-a="keep">Continuar</button></div></div>';
+  if(A.confirm==="game")return '<div class="panel"><p><b>Encerrar a partida e mostrar o placar final?</b></p><div class="acts one"><button class="btn" data-a="finish">Sim, finalizar</button><button class="btn ghost" data-a="keep">Continuar</button></div></div>';
+  return '<div class="row hostrow">'+(inRound?"":'<button class="btn ghost sm" data-a="round1">Encerrar rodada</button>')+'<button class="btn ghost sm" data-a="finish1">Finalizar partida</button></div>';
+}
+function vPlay(S2){
+  var isG=S2.g===UID,gname=esc(pname(S2,S2.g)),sub=S2.sub;
+  var ban=S2.lm?'<div class="banner ok" role="status">'+esc(S2.lm)+'</div>':"";
+  var what=sub==="guess"?"Está dando um palpite":sub==="time"?"Tempo esgotado":"Vez de perguntar";
+  var status='<div class="panel status">'+(sub==="guess"?"":timerHtml())+'<div class="who"><h3>'+what+'</h3><b>'+(isG?"Sua vez!":gname)+'</b></div></div>';
+  var ctl;
+  if(sub==="guess"){
+    if(isG)ctl='<p class="note">Fale seu palpite em voz alta. Os outros vão dizer se você acertou.</p>';
+    else ctl='<div class="acts"><button class="btn hit xl" data-a="hit">Acertou!</button><button class="btn pass xl" data-a="miss">Errou</button></div><p class="muted center">Palpite de '+gname+': toque para dizer se ele acertou ou errou.</p>';
+  }else if(isG){
+    ctl='<div class="acts"><button class="btn xl" data-a="asked">Perguntei</button><button class="btn hit xl" data-a="guess">Dar palpite</button></div>'
+      +(sub==="time"?'<p class="muted center">O tempo acabou. Os outros podem pular a sua vez.</p>':'<p class="muted center">Faça sua pergunta em voz alta e toque em Perguntei.</p>');
+  }else if(sub==="time"){
+    var others=(S2.pl||[]).filter(function(p){return p.o&&p.u!==S2.g;}).length,need=Math.floor(others/2)+1,voted=(S2.sk||[]).indexOf(UID)>=0;
+    ctl='<button class="btn pass xl" data-a="skip"'+(voted?" disabled":"")+'>Pular a vez ('+(S2.sk||[]).length+'/'+need+')</button><p class="muted center">Pula quando mais da metade tocar.</p>';
+  }else ctl='<p class="muted center">Aguardando '+gname+' fazer a pergunta…</p>';
+  return ban+status+vTable(S2,false)+ctl+hostBox(false);
+}
+function vRound(S2){
+  var rr=S2.rr||[];
+  var rows=rr.map(function(r){
+    var p=(S2.pl||[]).filter(function(x){return x.u===r[0];})[0];
+    return '<li class="'+(r[3]===1?"win":"")+'"><span class="pos">'+(r[3]||"–")+'</span>'+mini(p?p.a:0)+'<span class="nm">'+esc(r[1])+'</span><span class="sc">+'+r[2]+'</span></li>';
+  }).join("");
+  var ban=S2.lm?'<div class="banner ok" role="status">'+esc(S2.lm)+'</div>':"";
+  return ban+'<div class="panel"><h3>Fim da rodada '+S2.rd+'</h3><ol class="rank">'+rows+'</ol></div>'+vTable(S2,true)
+    +(A.host?'<button class="btn xl" data-a="nextround">Próxima rodada</button>':'<p class="muted center">Aguardando o anfitrião começar a próxima rodada…</p>')
+    +hostBox(true);
+}
+function vEnd(S2){
+  var pl=(S2.pl||[]).slice().sort(function(a,b){return b.s-a.s;});
+  var top=pl.length?pl[0].s:0,pos=0,prev=null;
+  var rows=pl.map(function(p,i){if(p.s!==prev){pos=i+1;prev=p.s;}
+    return '<li class="'+(p.s===top&&top>0?"win":"")+'"><span class="pos">'+pos+'</span>'+mini(p.a)+'<span class="nm">'+esc(p.n)+'</span><span class="sc">'+p.s+'</span></li>';}).join("");
+  var winners=pl.filter(function(p){return p.s===top;}).map(function(p){return p.n;});
+  var title=top>0?(winners.length>1?"Empate: "+esc(winners.join(", ")):esc(winners[0])+" venceu!"):"Fim de jogo";
+  return '<div class="panel"><h3>Resultado final</h3><h2>'+title+'</h2><ol class="rank">'+rows+'</ol></div>'
+    +(A.host?'<button class="btn xl" data-a="again">Jogar de novo</button>':'<p class="muted center">Aguardando o anfitrião começar outra partida…</p>')
+    +'<button class="btn ghost" data-a="leave">Sair da sala</button>';
+}
+function vGame(){
+  var S2=A.st;
+  if(!S2)return vTop()+'<div class="panel center"><p class="muted">Conectando à sala…</p></div>';
+  var body={lobby:vLobby,play:vPlay,round:vRound,end:vEnd}[S2.v];
+  return vTop()+(body?body(S2):"");
+}
+function html(){
+  if(A.screen==="themes")return vThemes();
+  if(A.screen==="edit")return vEdit();
+  if(A.screen==="game")return vGame();
+  return vHome();
+}
+function viewKey(){
+  var st=null;if(A.st){st=Object.assign({},A.st);delete st.tl;}
+  return JSON.stringify([A.screen,A.host,A.code,A.err,A.busy,A.conn,A.hostGone,A.confirmLeave,A.confirm,A.aw,A.cfg,A.av,A.my,A.R?1:2,A.edit&&A.edit.id,st]);
+}
+function updateDynamic(){
+  var s=A.st;if(!s)return;
+  var tm=$("#tm"),ring=$("#ring");
+  if(tm)tm.textContent=s.tl;
+  if(ring){
+    var tot=(s.cfg&&s.cfg.tm)||45,f=Math.max(0,Math.min(1,s.tl/tot));
+    ring.style.strokeDashoffset=String(CIRC*(1-f));
+    ring.parentNode.parentNode.classList.toggle("low",s.tl<=10);
+  }
+}
+function render(){
+  var key=viewKey();
+  if(key===A.lastKey){updateDynamic();return;}
+  A.lastKey=key;
+  var ae=document.activeElement,keep=null;
+  if(ae&&ae.id&&root.contains(ae)&&(ae.tagName==="INPUT"||ae.tagName==="TEXTAREA"))keep={id:ae.id,v:ae.value,s:ae.selectionStart,e:ae.selectionEnd};
+  var sy=window.scrollY;
+  root.innerHTML=html();
+  if(keep){
+    var el=document.getElementById(keep.id);
+    if(el){el.value=keep.v;el.focus();try{el.setSelectionRange(keep.s,keep.e);}catch(e){}}
+  }
+  window.scrollTo(0,sy);
+  updateDynamic();
+}
+
+/* ---------- Início ---------- */
+(function(){
+  var m=/^#sala-([A-Za-z0-9]{4})$/.exec(location.hash||"");
+  if(m)A.codeIn=m[1].toUpperCase();
+  render();
+})();
+})();
+</script>
+</body>
+</html>
