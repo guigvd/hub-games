@@ -4,6 +4,7 @@ import Hub from "./pages/Hub";
 
 const QuemSouEu = lazy(() => import("./games/quem-sou-eu/QuemSouEu"));
 const Espiao = lazy(() => import("./games/espiao/Espiao"));
+const Stop = lazy(() => import("./games/stop/Stop"));
 
 export default function App() {
   return (
@@ -22,6 +23,14 @@ export default function App() {
         element={
           <Suspense fallback={<p style={{ padding: 16 }}>Carregando…</p>}>
             <Espiao />
+          </Suspense>
+        }
+      />
+      <Route
+        path="/stop"
+        element={
+          <Suspense fallback={<p style={{ padding: 16 }}>Carregando…</p>}>
+            <Stop />
           </Suspense>
         }
       />

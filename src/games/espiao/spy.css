@@ -8,7 +8,7 @@
 .clock{font-family:var(--font-display);font-weight:800;font-size:2.4rem;line-height:1;font-variant-numeric:tabular-nums}
 .clock.low{color:var(--miss)}
 .clock.paused{opacity:.55}
-.pickrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pickrow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .pickrow .avbtn{padding:6px 2px}
 .pickrow .avbtn svg{width:40px;height:40px}
 .pickrow .avbtn span{font-size:.7rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}

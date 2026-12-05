@@ -5,7 +5,7 @@ import { plural, shuffle } from "../../shared/util";
 import { LOC_THEMES } from "./locations";
 
 export const MIN_PLAYERS = 3;
-/** Máximo de espiões para n jogadores: sempre minoria (3-4: 1, 5-6: 2, 7-8: 3). */
+/** Máximo de espiões para n jogadores: sempre minoria (3-4: 1, 5-6: 2, 7-8: 3, 9-10: 4). */
 export const maxSpies = (n: number) => Math.max(1, Math.floor((Math.max(n, MIN_PLAYERS) - 1) / 2));
 
 export type Cfg = { th: string; tm: number; sp: number };

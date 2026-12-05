@@ -181,7 +181,7 @@ export class Room<S = unknown> {
       ch.on("broadcast", { event: "pv" }, (m) => {
         if (ch === this.ch && !this.host) this.allHandlers.pv?.(m.payload);
       });
-      for (const ev of ["act", "aw", "av"]) {
+      for (const ev of ["act", "aw", "av", "ans"]) {
         ch.on("broadcast", { event: ev }, (m) => {
           if (ch === this.ch && this.host) this.handlers[ev]?.(m.payload);
         });

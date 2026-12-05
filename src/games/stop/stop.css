@@ -1,0 +1,27 @@
+.letter{font-family:var(--font-display);font-weight:800;font-size:4.5rem;line-height:1;width:96px;height:96px;display:grid;place-items:center;border-radius:24px;background:var(--card);color:var(--card-ink);box-shadow:0 4px 0 rgba(0,0,0,.2);flex:none}
+.sthead{display:flex;align-items:center;gap:16px}
+.sthead .who{display:flex;flex-direction:column;gap:2px;min-width:0}
+.clock{font-family:var(--font-display);font-weight:800;font-size:2.2rem;line-height:1;font-variant-numeric:tabular-nums}
+.clock.low{color:var(--miss)}
+.qlist{display:flex;flex-direction:column;gap:12px}
+.qrow{display:flex;flex-direction:column;gap:4px}
+.qrow label{font-weight:700;font-size:.9rem}
+.qrow .hint{font-size:.75rem;color:var(--miss);min-height:1em}
+.qrow input.bad{border-color:var(--miss)}
+.stopbtn{background:var(--miss);color:var(--bg);font-family:var(--font-display);font-size:1.8rem;letter-spacing:.04em}
+.stopbtn:disabled{opacity:.35}
+.stopbanner{background:var(--miss);color:var(--bg);border-radius:14px;padding:12px 14px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.stopbanner b{font-family:var(--font-display);font-size:1.6rem}
+.fdone{display:inline-flex;margin-left:4px;color:var(--hit)}
+.catpick .chip{font-size:.85rem}
+.ansrow{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line)}
+.ansrow:first-of-type{border-top:none}
+.ansrow .nm{font-size:.8rem;color:var(--muted);flex:0 0 5.5rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ansrow .av{flex:1;min-width:0;font-weight:700;overflow-wrap:anywhere}
+.ansrow .av.blank{color:var(--muted);font-weight:500}
+.ansrow .av.ann,.ansrow .av.bad{text-decoration:line-through;color:var(--muted)}
+.ansrow .tg{font-size:.68rem;font-weight:800;padding:2px 7px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.ansrow .tg.dup{border-color:var(--warn);color:var(--warn)}
+.ansrow .tg.pts{border-color:var(--hit);color:var(--hit)}
+.ansrow .tg.no{border-color:var(--miss);color:var(--miss)}
+.ansrow .btn.sm{padding:4px 10px;min-height:0;font-size:.75rem}

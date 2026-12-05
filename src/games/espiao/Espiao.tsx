@@ -18,7 +18,7 @@ function loadCfg(): Cfg {
   const s = store.get<{ th?: unknown; tm?: unknown; sp?: unknown }>("spy.cfg", {});
   const th = LOC_THEMES.some((t) => t.id === s.th) ? (s.th as string) : LOC_THEMES[0].id;
   const tm = TIMES.includes(Number(s.tm)) ? Number(s.tm) : 480;
-  const sp = [1, 2, 3].includes(Number(s.sp)) ? Number(s.sp) : 1;
+  const sp = [1, 2, 3, 4].includes(Number(s.sp)) ? Number(s.sp) : 1;
   return { th, tm, sp };
 }
 
@@ -197,7 +197,7 @@ export default function Espiao() {
         <details className="how">
           <summary>Como funciona</summary>
           <ol>
-            <li>De 3 a 8 jogadores. Todos recebem o mesmo local, menos o espião (pode haver mais de um, e eles não se conhecem).</li>
+            <li>De 3 a 10 jogadores. Todos recebem o mesmo local, menos o espião (pode haver mais de um, e eles não se conhecem).</li>
             <li>Cada um pergunta algo a outra pessoa, que responde em voz alta. Depois quem respondeu faz a próxima pergunta.</li>
             <li>Os civis tentam descobrir quem é espião sem entregar o local. Os espiões tentam descobrir o local sem se entregar.</li>
             <li>Qualquer um pode acusar alguém, uma vez por rodada. Se a maioria concordar, a pessoa é revelada.</li>
@@ -258,11 +258,11 @@ function Lobby(p: { st: SState; host: boolean; code: string; cfg: Cfg; onCfg: (c
             </div>
             <h3>Espiões</h3>
             <div className="seg">
-              {[1, 2, 3].map((v) => (
+              {[1, 2, 3, 4].map((v) => (
                 <button key={v} className={"chip" + (eff === v ? " on" : "")} aria-pressed={eff === v} disabled={v > maxS} onClick={() => p.onCfg({ sp: v })}>{v}</button>
               ))}
             </div>
-            <p className="muted">Com {Math.max(n, MIN_PLAYERS)} jogadores, no máximo {maxS} {plural(maxS, "espião", "espiões")}. 1 a 2 espiões para 3 a 6 jogadores e até 3 para 7 ou 8.</p>
+            <p className="muted">Com {Math.max(n, MIN_PLAYERS)} jogadores, no máximo {maxS} {plural(maxS, "espião", "espiões")}. Limite: 1 (3-4 jogadores), 2 (5-6), 3 (7-8) e 4 (9-10).</p>
             <h3>Tempo da rodada</h3>
             <div className="seg">
               {TIMES.map((v) => (
