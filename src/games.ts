@@ -40,6 +40,15 @@ export const GAMES: Game[] = [
     emoji: "✍️",
   },
   {
+    id: "tapple",
+    name: "Tapple",
+    tagline: "Uma categoria e 26 letras que somem: diga uma palavra (ou frase) antes que o tempo acabe.",
+    players: "2 a 10 jogadores",
+    route: "/tapple",
+    color: "#F59E0B",
+    emoji: "⏱️",
+  },
+  {
     id: "just-one",
     name: "Just One",
     tagline: "Todos dão uma dica de uma palavra só, mas dicas repetidas são anuladas.",

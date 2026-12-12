@@ -11,6 +11,7 @@ Feito com **Vite + React + TypeScript**. Salas em tempo real com **Supabase Real
 | Quem Sou Eu | Disponível (React + TypeScript, em `/quem-sou-eu`) |
 | O Espião | Disponível (React + TypeScript, em `/espiao`) |
 | Stop | Disponível (React + TypeScript, em `/stop`) |
+| Tapple | Disponível (React + TypeScript, em `/tapple`) |
 | Just One | Em breve |
 | Lobisomem | Em breve |
 
@@ -38,6 +39,14 @@ Para adicionar ou editar um card, mexa em `src/games.ts`. Quando um jogo ganhar 
 - **Pontos**: resposta única 10, repetida 5. Em branco, anulada ou que não comece com a letra: 0. Quem apertou STOP leva +5 se acertou tudo.
 - Com letras difíceis pode ser que ninguém preencha tudo: o tempo (ou o botão "Parar a rodada") encerra.
 - Quem entra no meio da rodada joga a partir da próxima.
+
+### Tapple
+
+- De 2 a 10 jogadores, cada um no seu celular. A cada rodada sai uma categoria: de **palavras** ("coisas que têm em escola") ou de **frases** engraçadas ("frases que toda mãe fala"). O anfitrião escolhe mistas, só palavras ou só frases, e pode criar categorias próprias.
+- Na sua vez, diga **em voz alta** uma palavra (ou frase começando com a letra) e toque na letra. Ela some para todos. Tempo por vez: 8, 12 ou 16 s (anfitrião escolhe). Sem tempo, perde. O anfitrião escolhe as letras: **sem as difíceis** (20, sem K, Q, W, X, Y e Z, padrão) ou **todas** (26).
+- **Contestar**: os outros podem contestar a última jogada. Com mais da metade contestando, o jogador perde.
+- **Quem perde** (anfitrião escolhe): **sai da rodada** (o último que sobra ganha 1 ponto; se as letras acabarem, todos que sobraram ganham 1) ou **só perde 1 ponto** e segue jogando (a rodada acaba quando as letras acabam ou o anfitrião encerra).
+- Quem entra no meio da rodada joga a partir da próxima. O ranking final soma as rodadas.
 
 ## Rodar no seu PC
 
@@ -72,6 +81,7 @@ src/shared/avatars.tsx, game.css   8 avatares em SVG e o visual dos jogos
 src/shared/storage.ts, util.ts     armazenamento local e funções comuns
 src/games/quem-sou-eu/             engine.ts (regras), QuemSouEu.tsx (telas), Table.tsx, words.ts (temas)
 src/games/espiao/                  engine.ts (regras), Espiao.tsx (telas), locations.ts (locais), spy.css
+src/games/tapple/                  engine.ts (regras), categories.ts, Tapple.tsx (telas), tapple.css
 src/games/stop/                    engine.ts (regras), score.ts (pontuação), categories.ts, Stop.tsx (telas), stop.css
 public/quem-sou-eu-classico/       versão antiga em JavaScript puro (reserva; pode apagar depois)
 vercel.json                        rotas da Vercel
